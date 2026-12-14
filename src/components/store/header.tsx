@@ -11,10 +11,15 @@ export async function Header() {
   const { user } = await getSession();
   const cart = await getCart();
   const count = cart ? [...cart.values()].reduce((sum, quantity) => sum + quantity, 0) : 0;
-  const cartCount = cart && <span className="text-sm font-medium whitespace-nowrap">Cart ({count})</span>;
+  const cartCount = cart && (
+    <Link href="/cart" className="flex h-11 items-center px-2 text-sm font-medium whitespace-nowrap" aria-label={`Cart, ${count} items`}>
+      Cart ({count})
+    </Link>
+  );
   const links = [
     { href: "/", label: "Home" },
     { href: "/products", label: "Products" },
+    ...(user ? [{ href: "/orders", label: "Orders" }] : []),
     ...(user?.isAdmin ? [{ href: "/admin/products", label: "Admin" }] : []),
   ];
   const logOutButton = (

@@ -35,3 +35,11 @@ export const productSchema = z.object({
 export const IMAGE_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 export const IMAGE_MAX_BYTES = 2 * 1024 * 1024;
 export const IMAGE_MESSAGE = "Use a JPG, PNG or WebP image up to 2 MB.";
+
+export const checkoutSchema = z.object({
+  line: z.string().trim().min(3, "Enter your address.").max(200, "Use 200 characters or fewer."),
+  city: z.string().trim().min(2, "Enter your city.").max(80, "Use 80 characters or fewer."),
+  pincode: z.string().trim().regex(/^[0-9]{6}$/, "Enter a 6-digit pincode."),
+  slot: z.string("Pick a slot.").transform(Number).pipe(z.number("Pick a slot.").int().positive("Pick a slot.")),
+  total: z.string().transform(Number).pipe(z.number().min(0)),
+});

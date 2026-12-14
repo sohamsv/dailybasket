@@ -84,3 +84,6 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 76 | 2026-12-14 | Changed cloud database | Supabase cloud | Applied the fifth migration (admin read access to product images). |
 | 77 | 2026-12-14 | Checked | Phase 2 | Lint, build, 2 unit, 13 database and all browser tests pass locally, after fixing two type errors and two test selectors. |
 | 78 | 2026-12-14 | Edited file | TODO.md | All 18 browser tests pass on the live site and no test data remains, so F8, F13 and the live check are ticked. Phase 2 is complete. |
+| 79 | 2026-12-15 | Planned | Plan file (outside this folder) | Phase 3 plan approved: cart, checkout, orders, admin slots and orders. |
+| 80 | 2026-12-15 | Created and edited files | src/ (cart, checkout, orders, admin), tests/e2e/checkout.spec.ts | Built all of Phase 3. No database changes. |
+| 81 | 2026-12-15 | Checked | Phase 3, local build | Lint and build pass; all 24 browser tests pass after fixing one test selector. |
