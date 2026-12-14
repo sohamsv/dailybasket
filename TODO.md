@@ -76,12 +76,12 @@ Source: [PRD (export).md](PRD%20%28export%29.md).
 
 ## Phase 4: Brief ideas, P1
 
-- [ ] F14: Buy again; skip and name out-of-stock items
-- [ ] F15: 2 in-stock substitutes, same category, closest price
-- [ ] F16: coupons; explain wrong or expired codes, save the discount
-- [ ] F17: recipe to cart with Gemini, review step, per-user limit, friendly failure
-- [ ] F18: use my location; fields stay editable, manual entry works if denied
-- [ ] **P1 gate:** all of the above work on the live URL
+- [x] F14: Buy again; skip and name out-of-stock items
+- [x] F15: 2 in-stock substitutes, same category, closest price
+- [x] F16: coupons; explain wrong or expired codes, save the discount
+- [x] F17: recipe to cart with Gemini, review step, per-user limit, friendly failure
+- [x] F18: use my location; fields stay editable, manual entry works if denied
+- [x] **P1 gate:** all of the above work on the live URL
 
 ## Phase 5: Extras, testing, submission
 

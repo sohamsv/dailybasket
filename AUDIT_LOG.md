@@ -93,3 +93,5 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 85 | 2026-12-15 | Set variable | .env.local and Vercel | GEMINI_MODEL set to gemini-3.1-flash-lite after timing several models with small requests: the newest Flash model took over 40 seconds. |
 | 86 | 2026-12-15 | Created and edited files | src/ (coupons, buy again, substitutes, recipe, location), tests | Built all of Phase 4. No database changes. |
 | 87 | 2026-12-15 | Checked | Phase 4, local build | Lint, build, 5 unit tests and 30 browser tests pass; the 2 real Gemini tests run on the live site only. |
+| 88 | 2026-12-15 | Checked | Live site | 31 browser tests pass, including a real dish through Gemini; one test is skipped on the phone size. No test data remains. |
+| 89 | 2026-12-15 | Edited file | TODO.md | Ticked all Phase 4 boxes, including the P1 gate. Location was tested with a faked lookup service; it has not been tried on a real device. |
