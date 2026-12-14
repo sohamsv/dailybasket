@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "tsx --env-file-if-exists=.env.local supabase/seed.ts",
+    "test:db": "tsx --test tests/db.test.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.91.0",
@@ -26,7 +29,13 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "sharp": "^0.35.6",
+    "supabase": "^3.6.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }

@@ -1,6 +1,6 @@
 # DailyBasket: API specification
 
-There is no public REST API. Covers PRD §2, §4 and §10. Pages read data in server components; changes go through server actions. Every action validates its input and checks the user again, whatever the page showed. This SQL has not been run yet.
+There is no public REST API. Covers PRD §2, §4 and §10. Pages read data in server components; changes go through server actions. Every action validates its input and checks the user again, whatever the page showed. The SQL has been run and tested locally; the server actions are not built yet.
 
 ## 1. Actions
 

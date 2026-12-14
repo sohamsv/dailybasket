@@ -1,6 +1,6 @@
 # DailyBasket design 13: Delivery slot rules
 
-Covers PRD §6, F9, F10 and F19. This SQL has not been run yet.
+Covers PRD §6, F9, F10 and F19. This SQL has been run and is covered by the database tests (local Supabase).
 
 ## 1. Rules
 

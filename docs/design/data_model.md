@@ -1,6 +1,6 @@
 # DailyBasket: Data model
 
-Covers PRD §7. The nine PRD tables plus `ai_requests`, which the AI request limit needs. This SQL becomes a migration in Phase 1 (Foundation); it has not been run yet.
+Covers PRD §7. The nine PRD tables plus `ai_requests`, which the AI request limit needs. This SQL becomes a migration in Phase 1 (Foundation); it has been run on a local Supabase.
 
 ## 1. Relationships
 

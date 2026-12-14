@@ -1,6 +1,6 @@
 # DailyBasket design 15: Product images
 
-Covers PRD §10, §11 and F8. This SQL has not been run yet.
+Covers PRD §10, §11 and F8. This SQL has been run locally and the seed script uploads to the bucket; the admin upload policies are not tested yet.
 
 ## 1. Bucket
 

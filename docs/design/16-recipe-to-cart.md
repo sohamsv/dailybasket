@@ -1,6 +1,6 @@
 # DailyBasket design 16: Recipe to cart
 
-Covers PRD §9 and F17. This SQL has not been run yet.
+Covers PRD §9 and F17. The request-limit SQL has been run and tested locally; the recipe feature is not built yet.
 
 ## 1. Flow
 

@@ -1,6 +1,6 @@
 # DailyBasket design 12: Placing an order
 
-Covers PRD §6 and §8, F6, F9–F11 and F16. Error messages are in [08-ui-states.md](08-ui-states.md). This SQL has not been run yet.
+Covers PRD §6 and §8, F6, F9–F11 and F16. Error messages are in [08-ui-states.md](08-ui-states.md). This SQL has been run and is covered by the database tests (local Supabase).
 
 ## 1. Order of locks and checks
 

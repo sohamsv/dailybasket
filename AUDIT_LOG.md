@@ -46,3 +46,16 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 38 | 2026-12-14 | Created repository | github.com/sohamsv/dailybasket (private) | Initialised Git, added .gitignore, scanned for keys, committed the documents and pushed. |
 | 39 | 2026-12-14 | Created app | package.json, src/, config files, README.md, .env.example | Next.js 16 app with Tailwind, shadcn/ui and the design tokens. Lint and build pass. |
 | 40 | 2026-12-14 | Edited file | TODO.md | Ticked the Git and app items in Phase 1. |
+| 41 | 2026-12-14 | Started program | Docker Desktop | Needed for the local Supabase database. |
+| 42 | 2026-12-14 | Installed packages | package.json, package-lock.json | Added the Supabase client and CLI, tsx and sharp; added the seed and test:db scripts. |
+| 43 | 2026-12-14 | Created and edited files | supabase/config.jsonc, supabase/.gitignore | Initialised Supabase; set the project name, 8-character passwords, no automatic table access for visitors or users, and our own seed script. Removed the README the tool generated. |
+| 44 | 2026-12-14 | Created files | supabase/migrations (4 files) | Tables, policies and grants, functions and image storage from the design. Not yet applied. |
+| 45 | 2026-12-14 | Created files | supabase/seed.ts, tests/db.test.ts, docs/image-credits.md | Seed data, database tests and the image source note. Not yet run. |
+| 46 | 2026-12-14 | Edited file | docs/design/11-security-policies.md | The product read policy would have blocked visitors. Split it into three, and recorded the table grants and function permissions. |
+| 47 | 2026-12-14 | Checked | Application | Lint and build pass with the new files. |
+| 48 | 2026-12-14 | Created file | .env.local (not in Git) | Blank copy of .env.example so the user can add keys without sharing them in chat. |
+| 49 | 2026-12-14 | Ran database work | Local Supabase | Applied the four migrations and seeded 6 categories, 42 products and 2 accounts with temporary passwords. 11 of 12 tests passed; the last ran out of free delivery slots. |
+| 50 | 2026-12-14 | Note | .env.local | The user added a new Gemini key. A key was also pasted in chat again; it was not written to any file by Claude, and replacing it was advised. |
+| 51 | 2026-12-14 | Edited file | tests/db.test.ts | The refused-order test no longer uses up a slot. After a database reset all 12 tests pass. |
+| 52 | 2026-12-14 | Edited files | docs/design (8 documents) | Replaced "not run yet" notes with what has been run and tested. Lint and build pass. |
+| 53 | 2026-12-14 | Commit and push | GitHub | Database files, seed, tests and records, after a scan for keys. |

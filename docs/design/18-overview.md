@@ -76,7 +76,7 @@ Numbers refer to the documents in this folder. 02 is now [sitemap_urls.md](sitem
 
 ## 5. Not yet verified
 
-The SQL in documents 10–16 has not been run against a database. Run and test it when the Supabase project is created.
+The database SQL has been run and tested on a local Supabase. It has not been applied to a cloud project yet.
 
 ## 6. Other documents
 
