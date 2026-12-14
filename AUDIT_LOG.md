@@ -1,0 +1,44 @@
+# DailyBasket: Audit Log
+
+A record of every decision and change made by Claude in this project. New entries are added at the bottom.
+
+Entries 1–6 were reconstructed on 2026-12-14 from the session history and file timestamps, so their times are approximate.
+
+| # | Date and time | Action | Target | Decision and reason |
+| --- | --- | --- | --- | --- |
+| 1 | 2026-12-14 16:36 | Created file | TODO.md | Turned the PRD into a phased to-do list starting with design. Added open questions on the missing brand section, proposed defaults and AI request tracking. |
+| 2 | 2026-12-14 16:38 | Backed up files | PRD (export).md, TODO.md | Copied both to the temporary session folder before rewriting, as the project has no version control. |
+| 3 | 2026-12-14 16:39 | Rewrote file | PRD (export).md | Read "trd" as the PRD, since no TRD exists. Removed deadlines, demo date and schedule, made the wording professional and replaced the missing brand section reference. Kept delivery slot times as product rules. |
+| 4 | 2026-12-14 16:41 | Edited file | TODO.md | A full rewrite was rejected by the user. Removed only deadlines, dates and times and kept everything else. |
+| 5 | 2026-12-14 16:42 | Saved memory | Claude project memory (outside this folder) | Recorded the audit log rule so that it applies in future sessions. |
+| 6 | 2026-12-14 16:42 | Write rejected | AUDIT_LOG.md | The first attempt to create this log was rejected by the user with the note "dont update that in the todo.md". |
+| 7 | 2026-12-14 16:45 | Created file | AUDIT_LOG.md | The user repeated the request. Kept the log in its own file and did not change TODO.md. |
+| 8 | 2026-12-14 | Planned | Plan file (outside this folder) | Planned Phase 0 as one Markdown design document per to-do, reviewed one at a time. The user approved the plan. |
+| 9 | 2026-12-14 | Created file | docs/design/01-user-journeys.md | To-do 1: wrote the five journeys with failure paths, marking points the PRD does not specify as design defaults. TODO.md checkbox waits for approval. |
+| 10 | 2026-12-14 | Edited file | TODO.md | The user approved to-do 1 and its design defaults. Ticked its checkbox only. |
+| 11 | 2026-12-14 | Created file | docs/design/02-pages-and-access.md | To-do 2: wrote page access and redirect rules. Refused pages show "not found"; access is checked in the proxy, server code and database. TODO.md checkbox waits for approval. |
+| 12 | 2026-12-14 | Edited file | TODO.md | The user approved to-do 2. Ticked its checkbox only. |
+| 13 | 2026-12-14 | Created file | docs/design/03-design-tokens.md | To-do 3: the user asked for a proposed palette and fonts. Chose green with marigold, Plus Jakarta Sans and Inter, and checked contrast ratios. Marked as placeholders. TODO.md checkbox waits for approval. |
+| 14 | 2026-12-14 | Edited file | TODO.md | The user approved to-do 3 and asked to start wireframes. Ticked its checkbox only. |
+| 15 | 2026-12-14 | Created file | docs/design/04-wireframes-store.md | To-do 4: text wireframes for header, home, products and product detail on phone and laptop. Low stock set at 5 or fewer and popular picks as a fixed selection (design defaults). TODO.md checkbox waits for approval. |
+| 16 | 2026-12-14 | Edited file | TODO.md | The user approved to-do 4. Ticked its checkbox only. |
+| 17 | 2026-12-14 | Created file | docs/design/05-wireframes-checkout.md | To-do 5: wireframes for sign up, log in, cart, checkout and confirmation. Single-page checkout, 8-character password minimum, no password reset and a short order number (design defaults). TODO.md checkbox waits for approval. |
+| 18 | 2026-12-14 | Edited file | TODO.md | The user replied "Rude. Move on...", read as approval of to-do 5. Ticked its checkbox only. |
+| 19 | 2026-12-14 | Created file | docs/design/06-wireframes-orders-recipe.md | To-do 6: wireframes for order history, order detail, Buy again result and recipe to cart. Shopping-list paste placed as a tab on /recipe (design default). TODO.md checkbox waits for approval. |
+| 20 | 2026-12-14 | Edited file | TODO.md | The user asked to move on to admin wireframes, read as approval of to-do 6. Ticked its checkbox only. |
+| 21 | 2026-12-14 | Created file | docs/design/07-wireframes-admin.md | To-do 7: wireframes for admin dashboard, products, product form, slots and orders. Products are deactivated instead of deleted, images limited to 2 MB and a slot limit of 0 closes the slot (design defaults). TODO.md checkbox waits for approval. |
+| 22 | 2026-12-14 | Edited file | TODO.md | The user asked to move on to loading, empty and error states, read as approval of to-do 7. Ticked its checkbox only. |
+| 23 | 2026-12-14 | Created file | docs/design/08-ui-states.md | To-do 8: wrote loading, empty and error states, and one error code and message per failed order rule, for reuse by place_order. TODO.md checkbox waits for approval. |
+| 24 | 2026-12-14 | Edited file | TODO.md | The user asked to move on to keyboard access and form labels, read as approval of to-do 8. Ticked its checkbox only. |
+| 25 | 2026-12-14 | Created file | docs/design/09-accessibility.md | To-do 9: wrote keyboard behaviour, form labels and announcements, targeting WCAG 2.2 AA. |
+| 26 | 2026-12-14 | Instruction | Phase 0 | The user replied "allow all for phase 0" when the first attempt at entries 24 and 25 was stopped. Read as: finish Phase 0 without pausing for approval, using recommended defaults. |
+| 27 | 2026-12-14 | Created files | docs/design/10 to 18 | To-dos 10–18: schema, security policies, place_order, slot rules, server actions, image storage, recipe contract, folders and overview. Defaults chosen: FIRST10 expiry 2027-03-31, 10 AI requests per day, openly licensed images. SQL not run. |
+| 28 | 2026-12-14 | Edited file | docs/design/08-ui-states.md | Moved the empty-cart check ahead of the slot checks, so a repeated Pay reports an empty basket even if the slot has just filled. |
+| 29 | 2026-12-14 | Edited files | docs/design/10 and 11 | Fixed errors found on review: visitors must be able to call is_admin() to read products, long sign-up names are now trimmed, and a phase number was corrected. |
+| 30 | 2026-12-14 | Edited file | TODO.md | Ticked all remaining Phase 0 checkboxes, including to-do 9. Open questions left unticked because the defaults await confirmation. |
+| 31 | 2026-12-14 | Planned | Plan file (outside this folder) | The user asked for named design files and decisions.md, only if needed. All were judged useful; the plan was approved. |
+| 32 | 2026-12-14 | Created files | docs/design/architecture.md, components.md, design-tokens.css | New documents for system structure, UI components and theme code. |
+| 33 | 2026-12-14 | Renamed and extended files | 02-pages-and-access.md to sitemap_urls.md; 03-design-tokens.md to design_tokens.md; 10-database-schema.md to data_model.md; 14-server-actions.md to api_spec.md | Renamed to the requested names to avoid duplicates. Added a URL tree, a field table and error codes; moved the theme CSS into its own file. |
+| 34 | 2026-12-14 | Edited files | docs/design (other documents) | Updated links to the renamed files and listed the new ones in 18-overview.md. |
+| 35 | 2026-12-14 | Created file | decisions.md | Recorded decisions with reason and confirmation status. |
+| 36 | 2026-12-14 | Checked | docs/design and decisions.md | Script check: no broken links, token colours match, order error codes all appear in api_spec.md. A temporary script was created and removed for this and for the renaming. |
