@@ -87,3 +87,5 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 79 | 2026-12-15 | Planned | Plan file (outside this folder) | Phase 3 plan approved: cart, checkout, orders, admin slots and orders. |
 | 80 | 2026-12-15 | Created and edited files | src/ (cart, checkout, orders, admin), tests/e2e/checkout.spec.ts | Built all of Phase 3. No database changes. |
 | 81 | 2026-12-15 | Checked | Phase 3, local build | Lint and build pass; all 24 browser tests pass after fixing one test selector. |
+| 82 | 2026-12-15 | Checked | Live site | All 24 browser tests pass on the live site (two were rerun after fixing a timing fault in the test). No test data remains and every slot limit is 10. |
+| 83 | 2026-12-15 | Edited file | TODO.md | Ticked all Phase 3 boxes, including the P0 gate. |

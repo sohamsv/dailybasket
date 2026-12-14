@@ -31,7 +31,8 @@ const shown = (page: Page, text: string | RegExp) => page.getByText(text).filter
 async function logOut(page: Page) {
   await openMenu(page);
   await page.getByRole("button", { name: "Log out" }).click();
-  await expect(page.getByRole("link", { name: /^Cart,/ })).toHaveCount(0);
+  // A CSS locator also counts the link while the open menu hides it from screen readers.
+  await expect(page.locator('header a[href="/cart"]')).toHaveCount(0);
 }
 
 // Uses its own product, and tomorrow's last slot.

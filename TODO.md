@@ -60,19 +60,19 @@ Source: [PRD (export).md](PRD%20%28export%29.md).
 
 ## Phase 3: Cart, checkout, slots
 
-- [ ] F5: cart saved per user; quantity capped at stock
-- [ ] F9: slots for today and tomorrow, saved with the order
-- [ ] F10: capacity of 10 per slot, editable by admin, shows Full
-- [ ] `place_order` database function
-- [ ] F6: checkout with address and fake payment (no card details)
-- [ ] F11: Rs 199 minimum, enforced on the server
-- [ ] F7: order history and detail (items, total, slot, status)
-- [ ] F12: admin orders grouped by date and time
-- [ ] F13: confirm another user's order id is refused
-- [ ] Test: limit 1 shows Full after one order
-- [ ] Test: two simultaneous orders for the last place, only one succeeds
-- [ ] Test: direct request below Rs 199 is refused
-- [ ] **P0 gate:** full journey works on the live URL with a new account
+- [x] F5: cart saved per user; quantity capped at stock
+- [x] F9: slots for today and tomorrow, saved with the order
+- [x] F10: capacity of 10 per slot, editable by admin, shows Full
+- [x] `place_order` database function
+- [x] F6: checkout with address and fake payment (no card details)
+- [x] F11: Rs 199 minimum, enforced on the server
+- [x] F7: order history and detail (items, total, slot, status)
+- [x] F12: admin orders grouped by date and time
+- [x] F13: confirm another user's order id is refused
+- [x] Test: limit 1 shows Full after one order
+- [x] Test: two simultaneous orders for the last place, only one succeeds
+- [x] Test: direct request below Rs 199 is refused
+- [x] **P0 gate:** full journey works on the live URL with a new account
 
 ## Phase 4: Brief ideas, P1
 
