@@ -15,14 +15,14 @@ export async function placeOrder(_state: OrderState, form: FormData): Promise<Or
   const { db, user } = await getSession();
   if (!user) redirect("/login?next=/checkout");
 
-  const { line, city, pincode, slot, total } = parsed.data;
+  const { line, city, pincode, slot, total, coupon } = parsed.data;
   // The database checks everything again and works out the total itself.
   const { data, error } = await db.rpc("place_order", {
     p_address_line: line,
     p_city: city,
     p_pincode: pincode,
     p_slot_id: slot,
-    p_coupon_code: "",
+    p_coupon_code: coupon,
     p_expected_total: total,
   });
   if (error) {
@@ -34,6 +34,15 @@ export async function placeOrder(_state: OrderState, form: FormData): Promise<Or
   }
   revalidatePath("/", "layout");
   redirect(`/orders/${data}?placed=1`);
+}
+
+/** The discount this code would give on the basket as it is now. `placeOrder` checks it again. */
+export async function checkCoupon(code: string): Promise<{ ok: true; discount: number } | { ok: false; message: string }> {
+  const { db, user } = await getSession();
+  if (!user) return { ok: false, message: MESSAGES.NOT_LOGGED_IN };
+  const { data, error } = await db.rpc("check_coupon", { p_code: code.slice(0, 40) });
+  if (error) return { ok: false, message: orderMessage(error.message, error.details) };
+  return { ok: true, discount: Number(data) };
 }
 
 const limit = z.object({

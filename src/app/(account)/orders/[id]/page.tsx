@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { BuyAgainButton } from "@/components/checkout/buy-again-button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -110,9 +111,12 @@ async function Order({ params, searchParams }: PageProps<"/orders/[id]">) {
           <span>{money(order.total)}</span>
         </p>
       </section>
-      <Button asChild className="self-start">
-        <Link href="/products">Continue shopping</Link>
-      </Button>
+      <div className="flex gap-2">
+        <Button asChild variant="outline">
+          <Link href="/products">Continue shopping</Link>
+        </Button>
+        <BuyAgainButton orderId={Number(id)} number={order.number} />
+      </div>
     </>
   );
 }

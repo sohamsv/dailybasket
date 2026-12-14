@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useState } from "react";
-import { placeOrder, type OrderState } from "@/actions/orders";
+import { startTransition, useActionState, useState, useTransition } from "react";
+import { checkCoupon, placeOrder, type OrderState } from "@/actions/orders";
+import { LocationButton } from "@/components/checkout/location-button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,6 +25,34 @@ export function CheckoutForm({ days, slots, lines, total }: Props) {
   const [picked, setPicked] = useState<number | null>(null);
   // A slot that filled up or closed since it was picked no longer counts.
   const slot = slots.find((s) => s.id === picked && s.status === "open");
+
+  const [code, setCode] = useState("");
+  const [coupon, setCoupon] = useState<{ code: string; discount: number; subtotal: number } | null>(null);
+  const [couponError, setCouponError] = useState("");
+  const [checking, startChecking] = useTransition();
+  // A discount worked out for a different basket no longer counts.
+  const applied = coupon?.subtotal === total ? coupon : null;
+  const toPay = Math.round((total - (applied?.discount ?? 0)) * 100) / 100;
+
+  // A code refused at payment is taken off, and its message shown under the field.
+  const [seen, setSeen] = useState(state);
+  if (state !== seen) {
+    setSeen(state);
+    if (state.code?.startsWith("COUPON_")) {
+      setCoupon(null);
+      setCouponError(state.message ?? "");
+    }
+  }
+
+  const apply = () => {
+    const entered = code.trim().toUpperCase();
+    if (!entered) return;
+    startChecking(async () => {
+      const result = await checkCoupon(entered);
+      setCoupon(result.ok ? { code: entered, discount: result.discount, subtotal: total } : null);
+      setCouponError(result.ok ? "" : result.message);
+    });
+  };
 
   const addressReady = address.line.trim().length >= 3 && address.city.trim().length >= 2 && /^[0-9]{6}$/.test(address.pincode.trim());
   const reason = !addressReady ? "Add an address" : !slot ? "Pick a slot" : "";
@@ -61,7 +90,7 @@ export function CheckoutForm({ days, slots, lines, total }: Props) {
       }}
     >
       <div className="flex flex-1 flex-col gap-6">
-        {state.message && (
+        {state.message && !state.code?.startsWith("COUPON_") && (
           <Alert variant="destructive">
             <AlertDescription>
               {state.message}{" "}
@@ -80,6 +109,7 @@ export function CheckoutForm({ days, slots, lines, total }: Props) {
         )}
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-2 text-lg font-bold">1. Delivery address</legend>
+          <LocationButton onResult={(place) => setAddress((a) => ({ ...a, city: place.city ?? a.city, pincode: place.pincode ?? a.pincode }))} />
           {field("line", "Address line", "street-address")}
           <div className="grid grid-cols-2 gap-3">
             {field("city", "City", "address-level2")}
@@ -118,6 +148,42 @@ export function CheckoutForm({ days, slots, lines, total }: Props) {
               ))}
           </div>
         </fieldset>
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-2 text-lg font-bold">3. Coupon</legend>
+          {applied ? (
+            <p role="status" className="flex items-center gap-3">
+              ✓ {applied.code} applied
+              <Button type="button" variant="ghost" onClick={() => setCoupon(null)}>
+                Remove
+              </Button>
+            </p>
+          ) : (
+            <div className="flex gap-2">
+              <Input
+                value={code}
+                onChange={(event) => setCode(event.target.value)}
+                // Enter applies the code; without this it would press Pay.
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    apply();
+                  }
+                }}
+                aria-label="Coupon code"
+                aria-describedby={couponError ? "coupon-error" : undefined}
+                className="max-w-60"
+              />
+              <Button type="button" variant="outline" disabled={checking || !code.trim()} onClick={apply}>
+                {checking ? "Checking..." : "Apply"}
+              </Button>
+            </div>
+          )}
+          {couponError && (
+            <p id="coupon-error" role="alert" className="text-sm text-destructive">
+              {couponError}
+            </p>
+          )}
+        </fieldset>
       </div>
       <section aria-label="Summary" className="flex flex-col gap-2 rounded-lg border bg-card p-4 md:w-72">
         <h2 className="text-lg font-bold">Summary</h2>
@@ -132,17 +198,28 @@ export function CheckoutForm({ days, slots, lines, total }: Props) {
           ))}
         </ul>
         <p className="flex justify-between border-t pt-2 text-sm">
+          <span>Item total</span>
+          <span>{money(total)}</span>
+        </p>
+        {applied && (
+          <p className="flex justify-between text-sm">
+            <span>{applied.code}</span>
+            <span>−{money(applied.discount)}</span>
+          </p>
+        )}
+        <p className="flex justify-between text-sm">
           <span>Delivery</span>
           <span>Free</span>
         </p>
         <p className="flex justify-between font-bold">
           <span>To pay</span>
-          <span>{money(total)}</span>
+          <span>{money(toPay)}</span>
         </p>
         <p className="text-sm text-muted-foreground">Demo payment: no card details needed.</p>
-        <input type="hidden" name="total" value={total} />
+        <input type="hidden" name="total" value={toPay} />
+        <input type="hidden" name="coupon" value={applied?.code ?? ""} />
         <Button type="submit" disabled={pending || !!reason}>
-          {pending ? "Placing order..." : `Pay ${money(total)}`}
+          {pending ? "Placing order..." : `Pay ${money(toPay)}`}
         </Button>
         {reason && <p className="text-sm text-muted-foreground">{reason}</p>}
       </section>

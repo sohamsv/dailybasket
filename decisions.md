@@ -73,3 +73,4 @@ What was decided and why. Actions taken on files are recorded separately in [AUD
 | D44 | Pages are not cached; data is read on each request | Admin changes show at once and there is nothing to invalidate | Accepted | [architecture](docs/design/architecture.md) |
 | D45 | Use the browser's own select and checkbox, not custom ones | Better keyboard and screen reader support with less code | Accepted | [accessibility](docs/design/09-accessibility.md) |
 | D46 | Checkout has no coupon field yet | Coupons are Phase 4 (F16); the database already supports them | Accepted | [wireframes](docs/design/05-wireframes-checkout.md) |
+| D47 | Recipe to cart uses `gemini-3.1-flash-lite` | Answers in about 2 seconds; newer Flash models took 10 to 46 seconds or were overloaded | Accepted | [recipe](docs/design/16-recipe-to-cart.md) |

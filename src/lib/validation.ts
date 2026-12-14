@@ -42,4 +42,5 @@ export const checkoutSchema = z.object({
   pincode: z.string().trim().regex(/^[0-9]{6}$/, "Enter a 6-digit pincode."),
   slot: z.string("Pick a slot.").transform(Number).pipe(z.number("Pick a slot.").int().positive("Pick a slot.")),
   total: z.string().transform(Number).pipe(z.number().min(0)),
+  coupon: z.string().trim().max(40).default(""),
 });

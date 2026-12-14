@@ -19,7 +19,7 @@ export async function Header() {
   const links = [
     { href: "/", label: "Home" },
     { href: "/products", label: "Products" },
-    ...(user ? [{ href: "/orders", label: "Orders" }] : []),
+    ...(user ? [{ href: "/recipe", label: "Recipe" }, { href: "/orders", label: "Orders" }] : []),
     ...(user?.isAdmin ? [{ href: "/admin/products", label: "Admin" }] : []),
   ];
   const logOutButton = (
@@ -51,7 +51,7 @@ export async function Header() {
         {user ? (
           <>
             {cartCount}
-            <span className="max-w-40 truncate px-2 text-sm text-muted-foreground">{user.name}</span>
+            <span className="hidden max-w-40 truncate px-2 text-sm text-muted-foreground lg:inline">{user.name}</span>
             {logOutButton}
           </>
         ) : (

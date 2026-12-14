@@ -89,3 +89,7 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 81 | 2026-12-15 | Checked | Phase 3, local build | Lint and build pass; all 24 browser tests pass after fixing one test selector. |
 | 82 | 2026-12-15 | Checked | Live site | All 24 browser tests pass on the live site (two were rerun after fixing a timing fault in the test). No test data remains and every slot limit is 10. |
 | 83 | 2026-12-15 | Edited file | TODO.md | Ticked all Phase 3 boxes, including the P0 gate. |
+| 84 | 2026-12-15 | Planned | Plan file (outside this folder) | Phase 4 plan approved. |
+| 85 | 2026-12-15 | Set variable | .env.local and Vercel | GEMINI_MODEL set to gemini-3.1-flash-lite after timing several models with small requests: the newest Flash model took over 40 seconds. |
+| 86 | 2026-12-15 | Created and edited files | src/ (coupons, buy again, substitutes, recipe, location), tests | Built all of Phase 4. No database changes. |
+| 87 | 2026-12-15 | Checked | Phase 4, local build | Lint, build, 5 unit tests and 30 browser tests pass; the 2 real Gemini tests run on the live site only. |

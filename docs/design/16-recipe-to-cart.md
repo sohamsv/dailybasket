@@ -1,6 +1,6 @@
 # DailyBasket design 16: Recipe to cart
 
-Covers PRD §9 and F17. The request-limit SQL has been run and tested locally; the recipe feature is not built yet.
+Covers PRD §9 and F17. The request-limit SQL has been run and tested locally; the recipe feature is built (`src/lib/recipe.ts`, `gemini.ts`).
 
 ## 1. Flow
 

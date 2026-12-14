@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { AddToCartButton } from "@/components/store/add-to-cart-button";
 import { ProductImage } from "@/components/store/product-grid";
 import { StockBadge } from "@/components/store/stock-badge";
+import { Substitutes } from "@/components/store/substitutes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCart, getProduct } from "@/lib/catalogue";
 
@@ -46,6 +47,7 @@ async function Detail({ params }: Pick<PageProps<"/products/[id]">, "params">) {
           />
         </div>
       </div>
+      {product.stock === 0 && <Substitutes productId={product.id} />}
     </article>
   );
 }

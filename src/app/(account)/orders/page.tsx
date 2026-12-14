@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { BuyAgainButton } from "@/components/checkout/buy-again-button";
 import { EmptyState } from "@/components/store/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -61,11 +62,14 @@ async function Orders() {
             <p>
               {count} {count === 1 ? "item" : "items"} · {money(order.total)}
             </p>
-            <Button asChild variant="outline" className="self-start">
-              <Link href={`/orders/${order.id}`} aria-label={`View order ${order.number}`}>
-                View
-              </Link>
-            </Button>
+            <div className="flex gap-2">
+              <Button asChild variant="outline">
+                <Link href={`/orders/${order.id}`} aria-label={`View order ${order.number}`}>
+                  View
+                </Link>
+              </Button>
+              <BuyAgainButton orderId={order.id} number={order.number} />
+            </div>
           </li>
         );
       })}

@@ -54,6 +54,17 @@ export const getProduct = cache(async (id: string) => {
   return check(result) as unknown as Product | null;
 });
 
+/** Up to two in-stock products from the same category, closest in price. */
+export async function getSubstitutes(productId: number) {
+  const db = await createClient();
+  const source = check(await db.from("products").select("category_id, price").eq("id", productId).maybeSingle());
+  if (!source) return [];
+  const result = await db.from("products").select(COLUMNS).eq("active", true).gt("stock", 0).eq("category_id", source.category_id).neq("id", productId);
+  const products = (check(result) ?? []) as unknown as Product[];
+  const gap = (p: Product) => Math.abs(p.price - source.price);
+  return products.sort((a, b) => gap(a) - gap(b) || a.name.localeCompare(b.name)).slice(0, 2);
+}
+
 /** Quantities in the signed-in user's cart, by product id. Null for visitors. */
 export const getCart = cache(async () => {
   const { db, user } = await getSession();

@@ -8,6 +8,14 @@ export const MESSAGES = {
   CART_EMPTY: "Your basket is empty.",
   SLOT_CLOSED: "That slot has closed. Please pick another.",
   SLOT_FULL: "That slot has just filled up. Please pick another.",
+  COUPON_INVALID: "We don't recognise that code.",
+  COUPON_EXPIRED: "This code has expired.",
+  COUPON_NOT_FIRST: "This code is only for your first order.",
+  COUPON_MINIMUM: "This code needs a basket above Rs 499.",
+  NOT_FOUND: "We couldn't find that order.",
+  NOT_A_DISH: "Please enter the name of a dish.",
+  AI_LIMIT: "You've reached the recipe limit. Please try again later.",
+  AI_FAILED: "We couldn't fetch the ingredients. Please try again.",
   UNKNOWN: "Something went wrong. Please try again.",
 } as const;
 
