@@ -19,3 +19,19 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
   for (const issue of error.issues) result[String(issue.path[0])] ??= issue.message;
   return result;
 }
+
+const number = (schema: z.ZodNumber) =>
+  z.string("This field is required.").trim().min(1, "This field is required.").transform(Number).pipe(schema);
+
+export const productSchema = z.object({
+  name: z.string().trim().min(1, "This field is required.").max(120, "Use 120 characters or fewer."),
+  category_id: number(z.number("Choose a category.").int().positive("Choose a category.")),
+  // The same rule as the database check on products.unit.
+  unit: z.string().trim().regex(/^[0-9]+(\.[0-9]+)? (g|kg|ml|L|pcs)$/, "Use a number and a unit, like 500 g or 1 L."),
+  price: number(z.number("Enter a number of 0 or more.").min(0, "Enter a number of 0 or more.").max(99_999_999, "That price is too high.")),
+  stock: number(z.number("Enter a number of 0 or more.").int("Enter a whole number.").min(0, "Enter a number of 0 or more.").max(1_000_000, "That is too many.")),
+});
+
+export const IMAGE_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+export const IMAGE_MAX_BYTES = 2 * 1024 * 1024;
+export const IMAGE_MESSAGE = "Use a JPG, PNG or WebP image up to 2 MB.";

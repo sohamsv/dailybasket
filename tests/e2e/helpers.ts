@@ -18,7 +18,7 @@ export async function deleteAccount(email: string) {
 }
 
 export async function fill(page: Page, fields: Record<string, string>) {
-  for (const [label, value] of Object.entries(fields)) await page.getByLabel(label, { exact: true }).fill(value);
+  for (const [label, value] of Object.entries(fields)) await page.getByLabel(label, { exact: true }).filter({ visible: true }).fill(value);
 }
 
 export async function logIn(page: Page, email: string, password: string) {

@@ -237,3 +237,17 @@ test("recipe requests are limited to 10 a day", async () => {
   for (let i = 0; i < 10; i++) assert.equal((await who.db.rpc("use_ai_request")).data, true);
   assert.equal((await who.db.rpc("use_ai_request")).data, false);
 });
+
+test("only an admin can upload and remove product images", async () => {
+  const [who, admin] = [await person(), await person("admin")];
+  const path = `products/${randomUUID()}.png`;
+  const png = new Blob([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])], { type: "image/png" });
+  const bucket = (p: Person) => p.db.storage.from("product-images");
+
+  assert.ok((await bucket(who).upload(path, png)).error, "a shopper must not upload");
+  assert.ifError((await bucket(admin).upload(path, png)).error);
+  assert.equal((await bucket(who).remove([path])).data?.length ?? 0, 0, "a shopper must not remove");
+  const removed = await bucket(admin).remove([path]);
+  assert.ifError(removed.error);
+  assert.equal(removed.data!.length, 1, "the admin's remove must delete the file");
+});

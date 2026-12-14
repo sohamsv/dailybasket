@@ -1,6 +1,6 @@
 # DailyBasket design 15: Product images
 
-Covers PRD §10, §11 and F8. This SQL has been run locally and the seed script uploads to the bucket; the admin upload policies are not tested yet.
+Covers PRD §10, §11 and F8. This SQL has been run locally and the seed script uploads to the bucket; the database tests cover upload and removal by role.
 
 ## 1. Bucket
 
@@ -19,6 +19,9 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('product-images', 'product-images', true, 2097152,
         array['image/jpeg', 'image/png', 'image/webp']);
 
+-- Removing a file needs read access to its row as well as delete.
+create policy product_images_read on storage.objects for select to authenticated
+  using (bucket_id = 'product-images' and public.is_admin());
 create policy product_images_add on storage.objects for insert to authenticated
   with check (bucket_id = 'product-images' and public.is_admin());
 create policy product_images_edit on storage.objects for update to authenticated
