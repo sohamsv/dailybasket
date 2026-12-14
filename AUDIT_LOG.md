@@ -83,3 +83,4 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 75 | 2026-12-14 | Fixed | Local database start | The cloud link had cached a server version with no matching image; set it aside for the run and put it back. |
 | 76 | 2026-12-14 | Changed cloud database | Supabase cloud | Applied the fifth migration (admin read access to product images). |
 | 77 | 2026-12-14 | Checked | Phase 2 | Lint, build, 2 unit, 13 database and all browser tests pass locally, after fixing two type errors and two test selectors. |
+| 78 | 2026-12-14 | Edited file | TODO.md | All 18 browser tests pass on the live site and no test data remains, so F8, F13 and the live check are ticked. Phase 2 is complete. |

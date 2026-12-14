@@ -54,9 +54,9 @@ Source: [PRD (export).md](PRD%20%28export%29.md).
 - [x] F2: product list from the database (image, name, unit, price)
 - [x] F3: search by name, filter by category, helpful no-result message
 - [x] F4: product page with stock status and add-to-cart button
-- [ ] F8: admin adds and edits products; changes show on the store at once
-- [ ] F13: private pages and server-side admin checks
-- [ ] Check on the live URL
+- [x] F8: admin adds and edits products; changes show on the store at once
+- [x] F13: private pages and server-side admin checks
+- [x] Check on the live URL
 
 ## Phase 3: Cart, checkout, slots
 
