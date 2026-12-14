@@ -65,3 +65,5 @@ What was decided and why. Actions taken on files are recorded separately in [AUD
 | --- | --- | --- | --- | --- |
 | D37 | Record every change in an audit log | You asked for it | Confirmed | [log](AUDIT_LOG.md) |
 | D38 | Rename existing documents to the requested names, not duplicate them | One source for each subject | Confirmed | [overview](docs/design/18-overview.md) |
+| D39 | Private GitHub repository `sohamsv/dailybasket` | Documents and code are not public | Confirmed | [README](README.md) |
+| D40 | The app keeps its own copy of the token file, `src/app/design-tokens.css` | The app does not depend on the documents folder | Awaiting | [tokens](docs/design/design_tokens.md) |

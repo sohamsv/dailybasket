@@ -41,8 +41,8 @@ Source: [PRD (export).md](PRD%20%28export%29.md).
 ## Phase 1: Foundation
 
 - [ ] Create accounts and keys: GitHub, Supabase, Vercel, Gemini (BigDataCloud if a key is needed)
-- [ ] Initialise git; add `.gitignore` covering all env files before the first commit
-- [ ] Create the Next.js (TypeScript) app with Tailwind and shadcn/ui
+- [x] Initialise git; add `.gitignore` covering all env files before the first commit
+- [x] Create the Next.js (TypeScript) app with Tailwind and shadcn/ui
 - [ ] Create the Supabase project and write migrations for tables and security policies
 - [ ] Turn email confirmation off (if confirmed)
 - [ ] Deploy the empty app to Vercel and set environment variables

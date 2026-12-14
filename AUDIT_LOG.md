@@ -42,3 +42,7 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 34 | 2026-12-14 | Edited files | docs/design (other documents) | Updated links to the renamed files and listed the new ones in 18-overview.md. |
 | 35 | 2026-12-14 | Created file | decisions.md | Recorded decisions with reason and confirmation status. |
 | 36 | 2026-12-14 | Checked | docs/design and decisions.md | Script check: no broken links, token colours match, order error codes all appear in api_spec.md. A temporary script was created and removed for this and for the renaming. |
+| 37 | 2026-12-14 | Planned | Plan file (outside this folder) | Phase 1 plan approved. A Gemini key pasted in chat was not written to any file; the user was asked to replace it. |
+| 38 | 2026-12-14 | Created repository | github.com/sohamsv/dailybasket (private) | Initialised Git, added .gitignore, scanned for keys, committed the documents and pushed. |
+| 39 | 2026-12-14 | Created app | package.json, src/, config files, README.md, .env.example | Next.js 16 app with Tailwind, shadcn/ui and the design tokens. Lint and build pass. |
+| 40 | 2026-12-14 | Edited file | TODO.md | Ticked the Git and app items in Phase 1. |
