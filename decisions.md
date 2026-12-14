@@ -68,3 +68,5 @@ What was decided and why. Actions taken on files are recorded separately in [AUD
 | D39 | Private GitHub repository `sohamsv/dailybasket` | Documents and code are not public | Confirmed | [README](README.md) |
 | D40 | The app keeps its own copy of the token file, `src/app/design-tokens.css` | The app does not depend on the documents folder | Awaiting | [tokens](docs/design/design_tokens.md) |
 | D41 | Tables and functions are closed by default; each access is granted by name | Access does not depend on Supabase project settings | Accepted | [policies](docs/design/11-security-policies.md) |
+| D42 | Supabase project in Mumbai (`ap-south-1`) | Closest region to shoppers in India | Accepted | [architecture](docs/design/architecture.md) |
+| D43 | Email confirmation is off on the cloud project | A new shopper can sign in straight away; change before real use | Accepted | [journeys](docs/design/01-user-journeys.md) |

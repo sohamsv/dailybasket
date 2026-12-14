@@ -40,13 +40,13 @@ Source: [PRD (export).md](PRD%20%28export%29.md).
 
 ## Phase 1: Foundation
 
-- [ ] Create accounts and keys: GitHub, Supabase, Vercel, Gemini (BigDataCloud if a key is needed)
+- [x] Create accounts and keys: GitHub, Supabase, Vercel, Gemini (BigDataCloud if a key is needed)
 - [x] Initialise git; add `.gitignore` covering all env files before the first commit
 - [x] Create the Next.js (TypeScript) app with Tailwind and shadcn/ui
-- [ ] Create the Supabase project and write migrations for tables and security policies
-- [ ] Turn email confirmation off (if confirmed)
-- [ ] Deploy the empty app to Vercel and set environment variables
-- [ ] Seed 6+ categories, 40+ products with images, one out of stock, one admin and one shopper
+- [x] Create the Supabase project and write migrations for tables and security policies
+- [x] Turn email confirmation off (if confirmed)
+- [x] Deploy the empty app to Vercel and set environment variables
+- [x] Seed 6+ categories, 40+ products with images, one out of stock, one admin and one shopper
 
 ## Phase 2: Accounts, catalogue, admin
 

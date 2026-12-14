@@ -62,3 +62,10 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 54 | 2026-12-14 | Stopped | Vercel project link | The user stopped the step to check the account. The signed-in Vercel email differs from the one given, so nothing was linked or deployed pending the user's choice. |
 | 55 | 2026-12-14 | Created Vercel project | sohamsvs-projects/dailybasket | The user chose the signed-in account. Linked the folder and connected the GitHub repository, so pushes deploy automatically. Removed the duplicate ignore lines the tool added. |
 | 56 | 2026-12-14 | Deployed | https://dailybasket-tau.vercel.app | Empty app is live and the home page loads. No environment variables set yet, so the TODO box stays unticked. |
+| 57 | 2026-12-14 | Created Supabase project | dailybasket (zkzzfmdkwjzuehdiuhdd), Mumbai | The user asked Claude to do the setup and signed in. An existing project in the account was left untouched. |
+| 58 | 2026-12-14 | Edited file | .env.local (not in Git) | Added the database password, project address, keys and random test account passwords, without displaying them. |
+| 59 | 2026-12-14 | Changed cloud database | Supabase cloud | Applied the four migrations and seeded 6 categories, 42 products and 2 accounts. |
+| 60 | 2026-12-14 | Changed cloud settings | Supabase sign-in | Email confirmation off, 8-character passwords, site address set to the live URL. Other settings unchanged. |
+| 61 | 2026-12-14 | Set variables and deployed | Vercel | Added four variables to production and redeployed. |
+| 62 | 2026-12-14 | Checked | Live site, cloud data, keys | Home page loads; visitors see categories and products but not orders; a product image loads; both accounts sign in; the Gemini key is accepted. |
+| 63 | 2026-12-14 | Edited files | TODO.md, docs/design/18-overview.md, decisions.md | Ticked the remaining Phase 1 boxes and recorded the new choices. |
