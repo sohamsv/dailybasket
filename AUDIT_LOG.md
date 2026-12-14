@@ -69,3 +69,7 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 61 | 2026-12-14 | Set variables and deployed | Vercel | Added four variables to production and redeployed. |
 | 62 | 2026-12-14 | Checked | Live site, cloud data, keys | Home page loads; visitors see categories and products but not orders; a product image loads; both accounts sign in; the Gemini key is accepted. |
 | 63 | 2026-12-14 | Edited files | TODO.md, docs/design/18-overview.md, decisions.md | Ticked the remaining Phase 1 boxes and recorded the new choices. |
+| 64 | 2026-12-14 | Planned | Plan file (outside this folder) | Phase 2 plan approved: accounts, catalogue and admin products. |
+| 65 | 2026-12-14 | Installed packages | package.json | Supabase session library, Zod, server-only, Playwright and shadcn components. Removed the unused select, checkbox and next-themes. |
+| 66 | 2026-12-14 | Created and edited files | src/ (accounts) | Sign up, log in, log out, session proxy, access checks, header and error pages. Made buttons and fields 44px high. |
+| 67 | 2026-12-14 | Checked | tests/ | Browser tests found a phone menu that stayed open after log out; fixed. Unit and browser tests, lint and build pass locally. |
