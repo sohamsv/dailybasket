@@ -59,3 +59,6 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 51 | 2026-12-14 | Edited file | tests/db.test.ts | The refused-order test no longer uses up a slot. After a database reset all 12 tests pass. |
 | 52 | 2026-12-14 | Edited files | docs/design (8 documents) | Replaced "not run yet" notes with what has been run and tested. Lint and build pass. |
 | 53 | 2026-12-14 | Commit and push | GitHub | Database files, seed, tests and records, after a scan for keys. |
+| 54 | 2026-12-14 | Stopped | Vercel project link | The user stopped the step to check the account. The signed-in Vercel email differs from the one given, so nothing was linked or deployed pending the user's choice. |
+| 55 | 2026-12-14 | Created Vercel project | sohamsvs-projects/dailybasket | The user chose the signed-in account. Linked the folder and connected the GitHub repository, so pushes deploy automatically. Removed the duplicate ignore lines the tool added. |
+| 56 | 2026-12-14 | Deployed | https://dailybasket-tau.vercel.app | Empty app is live and the home page loads. No environment variables set yet, so the TODO box stays unticked. |
