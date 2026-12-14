@@ -73,3 +73,6 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 65 | 2026-12-14 | Installed packages | package.json | Supabase session library, Zod, server-only, Playwright and shadcn components. Removed the unused select, checkbox and next-themes. |
 | 66 | 2026-12-14 | Created and edited files | src/ (accounts) | Sign up, log in, log out, session proxy, access checks, header and error pages. Made buttons and fields 44px high. |
 | 67 | 2026-12-14 | Checked | tests/ | Browser tests found a phone menu that stayed open after log out; fixed. Unit and browser tests, lint and build pass locally. |
+| 68 | 2026-12-14 | Restored file | TODO.md | The Phase 1 boxes had been unticked by mistake; restored from the last commit at the user's request. |
+| 69 | 2026-12-14 | Created and edited files | src/ (catalogue) | Home, product list with search and categories, product page, add to cart with header count. Product images allowed from Supabase. |
+| 70 | 2026-12-14 | Checked | tests/e2e/catalogue.spec.ts | All 14 browser tests pass on phone and laptop locally; screenshots match the wireframes. |

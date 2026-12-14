@@ -1,12 +1,21 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { logOut } from "@/actions/auth";
 import { MobileMenu } from "@/components/store/mobile-menu";
+import { SearchBox, SearchForm } from "@/components/store/search-box";
 import { Button } from "@/components/ui/button";
 import { getSession } from "@/lib/auth";
+import { getCart } from "@/lib/catalogue";
 
 export async function Header() {
   const { user } = await getSession();
-  const links = [{ href: "/", label: "Home" }];
+  const cart = await getCart();
+  const count = cart ? [...cart.values()].reduce((sum, quantity) => sum + quantity, 0) : 0;
+  const cartCount = cart && <span className="text-sm font-medium whitespace-nowrap">Cart ({count})</span>;
+  const links = [
+    { href: "/", label: "Home" },
+    { href: "/products", label: "Products" },
+  ];
   const logOutButton = (
     <form action={logOut}>
       <Button type="submit" variant="ghost">
@@ -35,6 +44,7 @@ export async function Header() {
         ))}
         {user ? (
           <>
+            {cartCount}
             <span className="max-w-40 truncate px-2 text-sm text-muted-foreground">{user.name}</span>
             {logOutButton}
           </>
@@ -42,7 +52,8 @@ export async function Header() {
           visitorLinks
         )}
       </nav>
-      <div className="ml-auto md:hidden">
+      <div className="ml-auto flex items-center gap-2 md:hidden">
+        {cartCount}
         {/* A new key when someone logs in or out, so the menu starts closed. */}
         <MobileMenu key={user?.id ?? "visitor"} links={links}>{user ? logOutButton : visitorLinks}</MobileMenu>
       </div>
@@ -53,10 +64,13 @@ export async function Header() {
 export function HeaderBar({ children }: { children?: React.ReactNode }) {
   return (
     <header className="border-b bg-background">
-      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center gap-3 px-4 md:px-6">
-        <Link href="/" className="font-heading text-lg font-bold text-primary">
+      <div className="mx-auto flex min-h-16 w-full max-w-[1200px] flex-wrap items-center gap-x-3 px-4 md:flex-nowrap md:px-6">
+        <Link href="/" className="flex h-16 items-center font-heading text-lg font-bold text-primary">
           DailyBasket
         </Link>
+        <Suspense fallback={<SearchForm />}>
+          <SearchBox />
+        </Suspense>
         {children}
       </div>
     </header>
