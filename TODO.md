@@ -50,10 +50,10 @@ Source: [PRD (export).md](PRD%20%28export%29.md).
 
 ## Phase 2: Accounts, catalogue, admin
 
-- [ ] F1: sign up, log in, log out; session survives refresh
-- [ ] F2: product list from the database (image, name, unit, price)
-- [ ] F3: search by name, filter by category, helpful no-result message
-- [ ] F4: product page with stock status and add-to-cart button
+- [x] F1: sign up, log in, log out; session survives refresh
+- [x] F2: product list from the database (image, name, unit, price)
+- [x] F3: search by name, filter by category, helpful no-result message
+- [x] F4: product page with stock status and add-to-cart button
 - [ ] F8: admin adds and edits products; changes show on the store at once
 - [ ] F13: private pages and server-side admin checks
 - [ ] Check on the live URL

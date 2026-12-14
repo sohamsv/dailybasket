@@ -76,3 +76,4 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 68 | 2026-12-14 | Restored file | TODO.md | The Phase 1 boxes had been unticked by mistake; restored from the last commit at the user's request. |
 | 69 | 2026-12-14 | Created and edited files | src/ (catalogue) | Home, product list with search and categories, product page, add to cart with header count. Product images allowed from Supabase. |
 | 70 | 2026-12-14 | Checked | tests/e2e/catalogue.spec.ts | All 14 browser tests pass on phone and laptop locally; screenshots match the wireframes. |
+| 71 | 2026-12-14 | Edited file | TODO.md | The 14 browser tests pass on the live site, so F1 to F4 are ticked. Phase 1 stays ticked. F8 and F13 are not finished. |
