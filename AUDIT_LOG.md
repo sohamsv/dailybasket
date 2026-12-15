@@ -109,3 +109,6 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 101 | 2026-12-15 | Replaced images | Live store and supabase/images | The 42 drawn pictures are replaced by photos from Wikimedia Commons, credited in docs/image-credits.md; the seed script uses them. |
 | 102 | 2026-12-15 | Edited code | Recipe to cart | The number of people named in the dish is now used; four if none is given. |
 | 103 | 2026-12-15 | Added files | CLAUDE.md, PLAN.md | Rules given during the build, and the build steps with the seven approved plans. |
+| 104 | 2026-12-15 | Removed test data | Live store | A live test run was cut off when the session ended and left one test product; deleted it. |
+| 105 | 2026-12-15 | Checked | Live site | 47 browser tests pass, including the empty-cart check; one is skipped on the phone size. No test data remains. |
+| 106 | 2026-12-15 | Added files | logs/ | Session logs made from the session record; keys, passwords, tokens and personal email addresses removed. |
