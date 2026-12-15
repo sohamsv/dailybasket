@@ -117,3 +117,6 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 109 | 2026-12-15 | Changed colours | Design tokens, home banner, header, design documents | You chose quick delivery, colours only; features, layout and wording are unchanged. |
 | 110 | 2026-12-15 | Changed layout | Home, header, footer, product cards | You asked for the full quick delivery look, not colours only; wording and features are unchanged. |
 | 111 | 2026-12-15 | Stopped a test run | Live tests of the colour-only version | Replaced by the new layout; to be run once on the final version. |
+| 112 | 2026-12-15 | Checked | Live site, new layout | 47 browser tests pass, including contrast, label, width and keyboard checks; one is skipped on the phone size. |
+| 113 | 2026-12-15 | Kept unchanged | PLAN.md note on timing | You asked to close this gap. A plan cannot honestly be dated before the first prompt, so the note stays. |
+| 114 | 2026-12-15 | Updated files | logs/ | Session logs regenerated to include the redesign; your /export file is kept. |
