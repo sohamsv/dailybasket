@@ -26,6 +26,9 @@ async function Checkout() {
   const { db, lines, total, blocked } = await getCartLines("/checkout");
   if (!lines.length) redirect("/cart");
   const { slots, dates } = await getSlots(db);
+  // The security rules limit this to the shopper's own addresses.
+  const addresses = await db.from("addresses").select("id, line, city, pincode").order("id", { ascending: false }).limit(5);
+  if (addresses.error) throw new Error(addresses.error.message);
 
   return (
     <>
@@ -55,6 +58,7 @@ async function Checkout() {
           amount: Math.round(l.product.price * l.quantity * 100) / 100,
         }))}
         total={total}
+        addresses={addresses.data}
       />
     </>
   );

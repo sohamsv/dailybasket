@@ -4,7 +4,7 @@ import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getSession, requireAdmin } from "@/lib/auth";
-import { MESSAGES, orderMessage, type FormState } from "@/lib/errors";
+import { MESSAGES, orderMessage, type ErrorCode, type FormState } from "@/lib/errors";
 import { checkoutSchema, fieldErrors } from "@/lib/validation";
 
 export type OrderState = { code?: string; message?: string; fieldErrors?: Record<string, string> };
@@ -32,8 +32,46 @@ export async function placeOrder(_state: OrderState, form: FormData): Promise<Or
     else if (error.message !== "CART_EMPTY") refresh();
     return { code: error.message, message };
   }
+  await saveAddress(db, { user_id: user.id, line, city, pincode });
   revalidatePath("/", "layout");
   redirect(`/orders/${data}?placed=1`);
+}
+
+/** Keeps an address for next time, once. The order is already placed, so a failure here is only logged. */
+async function saveAddress(db: Awaited<ReturnType<typeof getSession>>["db"], address: { user_id: string; line: string; city: string; pincode: string }) {
+  const saved = await db.from("addresses").select("id").match(address).limit(1);
+  const { error } = saved.data?.length ? saved : await db.from("addresses").insert(address);
+  if (error) console.error("saveAddress failed:", error.code);
+}
+
+/** Cancels an order. The database checks the owner, status and slot, and returns the stock. */
+export async function cancelOrder(orderId: number): Promise<{ code: ErrorCode } | undefined> {
+  const { db, user } = await getSession();
+  if (!user) return { code: "NOT_LOGGED_IN" };
+  if (!Number.isInteger(orderId) || orderId < 1) return { code: "NOT_FOUND" };
+  const { error } = await db.rpc("cancel_order", { p_order_id: orderId });
+  if (error) {
+    if (error.message === "CANNOT_CANCEL" || error.message === "NOT_FOUND") {
+      refresh();
+      return { code: error.message };
+    }
+    console.error("cancelOrder failed:", error.code);
+    return { code: "UNKNOWN" };
+  }
+  revalidatePath("/", "layout");
+  refresh();
+}
+
+/** Moves an order one step on. `from` is the status the admin saw, so two admins cannot skip a step. */
+export async function setOrderStatus(orderId: number, from: string, to: string): Promise<{ code: ErrorCode } | undefined> {
+  const { db } = await requireAdmin("/admin/orders");
+  const { error } = await db.rpc("set_order_status", { p_order_id: orderId, p_from: from, p_to: to });
+  if (error && error.message !== "STATUS_CHANGED" && error.message !== "BAD_STATUS") {
+    console.error("setOrderStatus failed:", error.code);
+    return { code: "UNKNOWN" };
+  }
+  refresh();
+  if (error) return { code: error.message as ErrorCode };
 }
 
 /** The discount this code would give on the basket as it is now. `placeOrder` checks it again. */

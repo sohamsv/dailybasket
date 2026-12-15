@@ -12,14 +12,14 @@ What was decided and why. Actions taken on files are recorded separately in [AUD
 
 | ID | Decision | Why | Status | Document |
 | --- | --- | --- | --- | --- |
-| D01 | Six 2-hour slots, 8 AM–8 PM, India time; a slot closes when it starts | PRD proposal | Awaiting | [13](docs/design/13-slot-rules.md) |
-| D02 | Minimum order of Rs 199, counted before discount | PRD proposal | Awaiting | [12](docs/design/12-place-order.md) |
-| D03 | FIRST10: 10% off a first order above Rs 499 | PRD proposal | Awaiting | [12](docs/design/12-place-order.md) |
-| D04 | FIRST10 valid until 31 March 2027 | The PRD gives no date | Awaiting | [data model](docs/design/data_model.md) |
-| D05 | No delivery fee | PRD proposal | Awaiting | [PRD](PRD%20%28export%29.md) |
-| D06 | Cancel only while Placed and before the slot starts | PRD proposal | Awaiting | [API](docs/design/api_spec.md) |
-| D07 | Email confirmation off | Sign-up works without waiting for an email | Awaiting | [sitemap](docs/design/sitemap_urls.md) |
-| D08 | 10 recipe requests per user per day | Keeps AI cost bounded | Awaiting | [16](docs/design/16-recipe-to-cart.md) |
+| D01 | Six 2-hour slots, 8 AM–8 PM, India time; a slot closes when it starts | PRD proposal | Confirmed | [13](docs/design/13-slot-rules.md) |
+| D02 | Minimum order of Rs 199, counted before discount | PRD proposal | Confirmed | [12](docs/design/12-place-order.md) |
+| D03 | FIRST10: 10% off a first order above Rs 499 | PRD proposal | Confirmed | [12](docs/design/12-place-order.md) |
+| D04 | FIRST10 valid until 31 March 2027 | The PRD gives no date | Confirmed | [data model](docs/design/data_model.md) |
+| D05 | No delivery fee | PRD proposal | Confirmed | [PRD](PRD%20%28export%29.md) |
+| D06 | Cancel only while Placed and before the slot starts | PRD proposal | Confirmed | [API](docs/design/api_spec.md) |
+| D07 | Email confirmation off | Sign-up works without waiting for an email | Confirmed | [sitemap](docs/design/sitemap_urls.md) |
+| D08 | 10 recipe requests per user per day | Keeps AI cost bounded | Confirmed | [16](docs/design/16-recipe-to-cart.md) |
 
 ## User experience
 
@@ -65,7 +65,7 @@ What was decided and why. Actions taken on files are recorded separately in [AUD
 | --- | --- | --- | --- | --- |
 | D37 | Record every change in an audit log | You asked for it | Confirmed | [log](AUDIT_LOG.md) |
 | D38 | Rename existing documents to the requested names, not duplicate them | One source for each subject | Confirmed | [overview](docs/design/18-overview.md) |
-| D39 | Private GitHub repository `sohamsv/dailybasket` | Documents and code are not public | Confirmed | [README](README.md) |
+| D39 | GitHub repository `sohamsv/dailybasket`, private while building, public for submission | A reviewer can open it; it holds no keys or passwords | Confirmed | [README](README.md) |
 | D40 | The app keeps its own copy of the token file, `src/app/design-tokens.css` | The app does not depend on the documents folder | Awaiting | [tokens](docs/design/design_tokens.md) |
 | D41 | Tables and functions are closed by default; each access is granted by name | Access does not depend on Supabase project settings | Accepted | [policies](docs/design/11-security-policies.md) |
 | D42 | Supabase project in Mumbai (`ap-south-1`) | Closest region to shoppers in India | Accepted | [architecture](docs/design/architecture.md) |
@@ -74,3 +74,6 @@ What was decided and why. Actions taken on files are recorded separately in [AUD
 | D45 | Use the browser's own select and checkbox, not custom ones | Better keyboard and screen reader support with less code | Accepted | [accessibility](docs/design/09-accessibility.md) |
 | D46 | Checkout has no coupon field yet | Coupons are Phase 4 (F16); the database already supports them | Accepted | [wireframes](docs/design/05-wireframes-checkout.md) |
 | D47 | Recipe to cart uses `gemini-3.1-flash-lite` | Answers in about 2 seconds; newer Flash models took 10 to 46 seconds or were overloaded | Accepted | [recipe](docs/design/16-recipe-to-cart.md) |
+| D48 | Shopping lists are matched by name without AI; if several products fit, the cheapest in stock | No AI cost or limit; the shopper reviews before adding | Accepted | [API](docs/design/api_spec.md) |
+| D49 | A new address is saved automatically after an order; checkout lists the last 5 | No extra step for the shopper | Accepted | [wireframes](docs/design/05-wireframes-checkout.md) |
+| D50 | Test account passwords stay out of the repository | A public password would let anyone use the live admin account | Confirmed | [README](README.md) |

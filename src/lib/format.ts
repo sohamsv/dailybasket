@@ -34,3 +34,9 @@ export const STATUS_LABELS = {
 } as const;
 
 export type Status = keyof typeof STATUS_LABELS;
+
+/** The one step an admin can move an order on to; the database enforces the same order. */
+export const NEXT_STATUS: Partial<Record<Status, Status>> = { placed: "packed", packed: "out_for_delivery", out_for_delivery: "delivered" };
+
+/** Whether a slot, given as an India date and time, has already begun. */
+export const slotStarted = (date: string, start: string) => new Date(`${date}T${start}+05:30`) <= new Date();

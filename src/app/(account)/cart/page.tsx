@@ -5,6 +5,7 @@ import { CartItemRow } from "@/components/checkout/cart-item-row";
 import { ReorderNotice } from "@/components/checkout/reorder-notice";
 import { Substitutes } from "@/components/store/substitutes";
 import { EmptyState } from "@/components/store/empty-state";
+import { Progress } from "@/components/store/progress";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCartLines, MINIMUM } from "@/lib/cart";
@@ -48,6 +49,12 @@ async function Cart() {
             <span>Item total</span>
             <span>{money(total)}</span>
           </p>
+          <Progress
+            max={MINIMUM}
+            value={Math.min(total, MINIMUM)}
+            aria-label={`Progress to the ${money(MINIMUM)} minimum`}
+            className="w-full"
+          />
           <p role="status" className="text-sm">
             {reason || "You can check out."}
           </p>

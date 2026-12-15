@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { RecipeForm } from "@/components/checkout/recipe-form";
+import { RecipeTabs } from "@/components/checkout/recipe-form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireUser } from "@/lib/auth";
 
@@ -19,5 +19,5 @@ export default function RecipePage() {
 
 async function Content() {
   await requireUser("/recipe");
-  return <RecipeForm />;
+  return <RecipeTabs />;
 }

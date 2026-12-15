@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { StatusButton } from "@/components/admin/status-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireAdmin } from "@/lib/auth";
-import { dayLabel, money, slotLabel, STATUS_LABELS, todayInIndia, type Status } from "@/lib/format";
+import { dayLabel, money, NEXT_STATUS, slotLabel, STATUS_LABELS, todayInIndia, type Status } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Admin orders" };
 
@@ -41,8 +42,10 @@ export default function AdminOrdersPage({ searchParams }: PageProps<"/admin/orde
 
 async function Orders({ searchParams }: Pick<PageProps<"/admin/orders">, "searchParams">) {
   const { db } = await requireAdmin("/admin/orders");
-  const value = (await searchParams).date;
-  const date = DATES.find(([key]) => key === value)?.[0] ?? "today";
+  const params = await searchParams;
+  const date = DATES.find(([key]) => key === params.date)?.[0] ?? "today";
+  const statuses = Object.keys(STATUS_LABELS) as Status[];
+  const status = statuses.find((key) => key === params.status);
 
   let query = db
     .from("orders")
@@ -53,6 +56,7 @@ async function Orders({ searchParams }: Pick<PageProps<"/admin/orders">, "search
     if (date === "tomorrow") day.setUTCDate(day.getUTCDate() + 1);
     query = query.eq("delivery_slots.date", day.toISOString().slice(0, 10));
   }
+  if (status) query = query.eq("status", status);
   const { data, error } = await query;
   if (error) throw new Error(error.message);
 
@@ -68,8 +72,17 @@ async function Orders({ searchParams }: Pick<PageProps<"/admin/orders">, "search
       <nav aria-label="Date" className="flex flex-wrap gap-2">
         {DATES.map(([key, label]) => (
           <Button asChild key={key} variant={key === date ? "default" : "outline"}>
-            <Link href={`/admin/orders?date=${key}`} aria-current={key === date ? "true" : undefined}>
+            <Link href={`/admin/orders?date=${key}${status ? `&status=${status}` : ""}`} aria-current={key === date ? "true" : undefined}>
               {label}
+            </Link>
+          </Button>
+        ))}
+      </nav>
+      <nav aria-label="Status" className="flex flex-wrap gap-2">
+        {[undefined, ...statuses].map((key) => (
+          <Button asChild key={key ?? "all"} variant={key === status ? "default" : "outline"}>
+            <Link href={`/admin/orders?date=${date}${key ? `&status=${key}` : ""}`} aria-current={key === status ? "true" : undefined}>
+              {key ? STATUS_LABELS[key] : "All statuses"}
             </Link>
           </Button>
         ))}
@@ -88,26 +101,29 @@ async function Orders({ searchParams }: Pick<PageProps<"/admin/orders">, "search
               </span>
             </div>
             {orders.map((order) => (
-              <details key={order.id} className="border-t py-2">
-                <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-2">
-                  <span className="font-medium">#{order.number}</span>
-                  <span>{order.customer.name}</span>
-                  <span>
-                    {order.order_items.length} {order.order_items.length === 1 ? "item" : "items"} · {money(order.total)}
-                  </span>
-                  <Badge variant="secondary">{STATUS_LABELS[order.status]}</Badge>
-                </summary>
-                <ul className="pl-4 text-sm">
-                  {order.order_items.map((item) => (
-                    <li key={item.name}>
-                      {item.name} · {item.unit} × {item.quantity}
+              <div key={order.id} className="border-t py-2">
+                <details>
+                  <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-2">
+                    <span className="font-medium">#{order.number}</span>
+                    <span>{order.customer.name}</span>
+                    <span>
+                      {order.order_items.length} {order.order_items.length === 1 ? "item" : "items"} · {money(order.total)}
+                    </span>
+                    <Badge variant="secondary">{STATUS_LABELS[order.status]}</Badge>
+                  </summary>
+                  <ul className="pl-4 text-sm">
+                    {order.order_items.map((item) => (
+                      <li key={item.name}>
+                        {item.name} · {item.unit} × {item.quantity}
+                      </li>
+                    ))}
+                    <li className="mt-1 text-muted-foreground">
+                      Address: {order.address_line}, {order.city} {order.pincode}
                     </li>
-                  ))}
-                  <li className="mt-1 text-muted-foreground">
-                    Address: {order.address_line}, {order.city} {order.pincode}
-                  </li>
-                </ul>
-              </details>
+                  </ul>
+                </details>
+                {NEXT_STATUS[order.status] && <StatusButton orderId={order.id} number={order.number} from={order.status} to={NEXT_STATUS[order.status]!} />}
+              </div>
             ))}
           </section>
         );

@@ -49,6 +49,20 @@ export function packCount(amount: number, unit: string, productUnit: string): nu
   return Math.min(20, Math.max(1, Math.ceil((amount * need[1]) / (Number(size) * pack[1]) - 1e-9)));
 }
 
+/** A line of the results list: the packs wanted, held to what is in stock. */
+export function toItem(product: StoreProduct, need: string, wanted: number): RecipeItem {
+  return {
+    productId: product.id,
+    name: product.name,
+    unit: product.unit,
+    price: product.price,
+    need,
+    packs: Math.min(wanted, product.stock),
+    max: Math.min(20, product.stock),
+    limited: wanted > product.stock,
+  };
+}
+
 export function groupIngredients(answer: z.infer<typeof answerSchema>, products: StoreProduct[]): RecipeResult {
   const byId = new Map(products.map((p) => [p.id, p]));
   const matched = new Map<number, { amount: number; unit: Unit }>();
@@ -77,17 +91,7 @@ export function groupIngredients(answer: z.infer<typeof answerSchema>, products:
       result.outOfStock.push(product.name);
       continue;
     }
-    const wanted = packCount(amount, unit, product.unit);
-    result.inStore.push({
-      productId: id,
-      name: product.name,
-      unit: product.unit,
-      price: product.price,
-      need: `${Math.round(amount * 100) / 100} ${unit}`,
-      packs: Math.min(wanted, product.stock),
-      max: Math.min(20, product.stock),
-      limited: wanted > product.stock,
-    });
+    result.inStore.push(toItem(product, `${Math.round(amount * 100) / 100} ${unit}`, packCount(amount, unit, product.unit)));
   }
   return result;
 }

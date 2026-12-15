@@ -20,7 +20,7 @@ export async function Header() {
     { href: "/", label: "Home" },
     { href: "/products", label: "Products" },
     ...(user ? [{ href: "/recipe", label: "Recipe" }, { href: "/orders", label: "Orders" }] : []),
-    ...(user?.isAdmin ? [{ href: "/admin/products", label: "Admin" }] : []),
+    ...(user?.isAdmin ? [{ href: "/admin", label: "Admin" }] : []),
   ];
   const logOutButton = (
     <form action={logOut}>

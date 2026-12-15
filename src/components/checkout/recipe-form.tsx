@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { startTransition, useActionState, useState, useTransition } from "react";
 import { addItems } from "@/actions/cart";
-import { findIngredients, type RecipeState } from "@/actions/recipe";
+import { findIngredients, matchList, type RecipeState } from "@/actions/recipe";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +13,69 @@ import { MESSAGES } from "@/lib/errors";
 import { money } from "@/lib/format";
 import type { RecipeResult } from "@/lib/recipe";
 
-export function RecipeForm() {
+export function RecipeTabs() {
+  const [tab, setTab] = useState<"dish" | "list">("dish");
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex gap-2">
+        {(["dish", "list"] as const).map((key) => (
+          <Button key={key} type="button" variant={key === tab ? "default" : "outline"} aria-pressed={key === tab} onClick={() => setTab(key)}>
+            {key === "dish" ? "Dish" : "Shopping list"}
+          </Button>
+        ))}
+      </div>
+      {/* Both stay on the page, so switching tabs keeps what was typed and found. */}
+      <div hidden={tab !== "dish"}>
+        <DishForm />
+      </div>
+      <div hidden={tab !== "list"}>
+        <ListForm />
+      </div>
+    </div>
+  );
+}
+
+function ListForm() {
+  const [state, action, pending] = useActionState<RecipeState, FormData>(matchList, {});
+  return (
+    <div className="flex flex-col gap-4">
+      <form
+        action={action}
+        className="flex flex-col items-start gap-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          startTransition(() => action(data));
+        }}
+      >
+        <Label htmlFor="list">Shopping list, one item on each line</Label>
+        <textarea
+          id="list"
+          name="list"
+          required
+          maxLength={2000}
+          rows={6}
+          placeholder={"2 kg rice\nmilk\n6 bananas"}
+          className="w-full rounded-lg border border-input bg-card p-3 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+        />
+        <Button type="submit" disabled={pending}>
+          {pending ? "Finding items..." : "Find items"}
+        </Button>
+      </form>
+      <div aria-live="polite">
+        {state.code ? (
+          <Alert variant="destructive">
+            <AlertDescription>{MESSAGES[state.code]}</AlertDescription>
+          </Alert>
+        ) : (
+          !pending && state.result && <Results key={JSON.stringify(state.result)} result={state.result} />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function DishForm() {
   const [state, action, pending] = useActionState<RecipeState, FormData>(findIngredients, {});
 
   return (

@@ -16,11 +16,13 @@ type Props = {
   slots: SlotChoice[];
   lines: { id: number; name: string; quantity: number; amount: number }[];
   total: number;
+  addresses: { id: number; line: string; city: string; pincode: string }[];
 };
 
-export function CheckoutForm({ days, slots, lines, total }: Props) {
+export function CheckoutForm({ days, slots, lines, total, addresses }: Props) {
   const [state, action, pending] = useActionState<OrderState, FormData>(placeOrder, {});
   const [address, setAddress] = useState({ line: "", city: "", pincode: "" });
+  const chosen = addresses.find((a) => a.line === address.line && a.city === address.city && a.pincode === address.pincode);
   const [day, setDay] = useState(() => (days.find((d) => slots.some((s) => s.day === d.date && s.status === "open")) ?? days[0]).date);
   const [picked, setPicked] = useState<number | null>(null);
   // A slot that filled up or closed since it was picked no longer counts.
@@ -109,6 +111,22 @@ export function CheckoutForm({ days, slots, lines, total }: Props) {
         )}
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-2 text-lg font-bold">1. Delivery address</legend>
+          {addresses.length > 0 && (
+            <div className="flex flex-col gap-2">
+              {[...addresses, null].map((saved) => (
+                <label key={saved?.id ?? "new"} className="flex min-h-11 items-center gap-2 rounded-lg border bg-card p-3 has-checked:border-primary">
+                  <input
+                    type="radio"
+                    name="saved"
+                    checked={chosen?.id === saved?.id}
+                    onChange={() => setAddress(saved ? { line: saved.line, city: saved.city, pincode: saved.pincode } : { line: "", city: "", pincode: "" })}
+                    className="size-4 accent-primary"
+                  />
+                  <span>{saved ? `${saved.line}, ${saved.city} ${saved.pincode}` : "New address"}</span>
+                </label>
+              ))}
+            </div>
+          )}
           <LocationButton onResult={(place) => setAddress((a) => ({ ...a, city: place.city ?? a.city, pincode: place.pincode ?? a.pincode }))} />
           {field("line", "Address line", "street-address")}
           <div className="grid grid-cols-2 gap-3">

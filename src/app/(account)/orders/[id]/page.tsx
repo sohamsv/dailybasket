@@ -3,12 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BuyAgainButton } from "@/components/checkout/buy-again-button";
+import { CancelOrderButton } from "@/components/checkout/cancel-order-button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireUser } from "@/lib/auth";
-import { dayLabel, money, placedAt, slotLabel, STATUS_LABELS, type Status } from "@/lib/format";
+import { dayLabel, money, placedAt, slotLabel, slotStarted, STATUS_LABELS, type Status } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Order" };
 
@@ -111,11 +112,12 @@ async function Order({ params, searchParams }: PageProps<"/orders/[id]">) {
           <span>{money(order.total)}</span>
         </p>
       </section>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button asChild variant="outline">
           <Link href="/products">Continue shopping</Link>
         </Button>
         <BuyAgainButton orderId={Number(id)} number={order.number} />
+        {order.status === "placed" && !slotStarted(order.slot.date, order.slot.start_time) && <CancelOrderButton orderId={Number(id)} number={order.number} />}
       </div>
     </>
   );

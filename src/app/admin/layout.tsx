@@ -19,6 +19,9 @@ async function Guard({ children }: { children: React.ReactNode }) {
     <div className="flex flex-col gap-4 md:flex-row md:items-start">
       <nav aria-label="Admin" className="flex flex-wrap gap-2 md:w-44 md:shrink-0 md:flex-col">
         <Button asChild variant="secondary" className="md:justify-start">
+          <Link href="/admin">Dashboard</Link>
+        </Button>
+        <Button asChild variant="secondary" className="md:justify-start">
           <Link href="/admin/products">Products</Link>
         </Button>
         <Button asChild variant="secondary" className="md:justify-start">

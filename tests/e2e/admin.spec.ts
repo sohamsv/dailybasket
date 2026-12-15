@@ -22,7 +22,8 @@ test.afterAll(async () => {
 test("admin adds a product, edits it and hides it", async ({ page }) => {
   await logIn(page, process.env.SEED_ADMIN_EMAIL!, process.env.SEED_ADMIN_PASSWORD!);
   await page.goto("/admin");
-  await expect(page).toHaveURL("/admin/products");
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  await page.goto("/admin/products");
 
   await page.getByRole("link", { name: "Add product" }).click();
   await page.getByRole("button", { name: "Save" }).click();

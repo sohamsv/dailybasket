@@ -95,3 +95,9 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 87 | 2026-12-15 | Checked | Phase 4, local build | Lint, build, 5 unit tests and 30 browser tests pass; the 2 real Gemini tests run on the live site only. |
 | 88 | 2026-12-15 | Checked | Live site | 31 browser tests pass, including a real dish through Gemini; one test is skipped on the phone size. No test data remains. |
 | 89 | 2026-12-15 | Edited file | TODO.md | Ticked all Phase 4 boxes, including the P1 gate. Location was tested with a faked lookup service; it has not been tried on a real device. |
+| 90 | 2026-12-15 | Approved | Phase 5 plan | You approved building F19–F23, testing, the README and making the repository public. Passwords stay out of Git; you submit. |
+| 91 | 2026-12-15 | Added feature | Cart, orders, admin, recipe, checkout | F19 progress bar, F20 status buttons and dashboard, F21 cancel order, F22 shopping list, F23 saved addresses. No database changes. |
+| 92 | 2026-12-15 | Added package | @axe-core/playwright (development only) | Automated contrast and label checks. |
+| 93 | 2026-12-15 | Checked | Phase 5, local build | Lint, build, 9 unit tests and 44 browser tests pass, with contrast, label, width and keyboard checks; screenshots reviewed. |
+| 94 | 2026-12-15 | Edited file | Progress bars | Empty bars had a dark track and looked full; the track is now light. |
+| 95 | 2026-12-15 | Rewrote file | README.md | Setup, test account emails without passwords, tables and important clicks. |
