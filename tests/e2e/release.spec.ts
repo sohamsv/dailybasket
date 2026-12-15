@@ -68,6 +68,16 @@ test("the cart shows progress to the minimum order", async ({ page }) => {
   await expect(bar).toHaveJSProperty("value", 199);
 });
 
+test("checkout with an empty cart is blocked, on the page and in the database", async ({ page }) => {
+  const who = await shopper();
+  const direct = await who.db.rpc("place_order", { p_address_line: "12 MG Road", p_city: "Pune", p_pincode: "411001", p_slot_id: slot, p_coupon_code: "", p_expected_total: 0 });
+  expect(direct.error?.message).toBe("CART_EMPTY");
+  await logIn(page, who.email, who.password);
+  await page.goto("/checkout");
+  await expect(page).toHaveURL("/cart");
+  await expect(shown(page, "Your basket is empty.")).toBeVisible();
+});
+
 test("the admin moves an order on, the shopper sees it, and a stale button is refused", async ({ page }) => {
   const who = await shopper();
   const order = await placeOrder(who);

@@ -77,3 +77,4 @@ What was decided and why. Actions taken on files are recorded separately in [AUD
 | D48 | Shopping lists are matched by name without AI; if several products fit, the cheapest in stock | No AI cost or limit; the shopper reviews before adding | Accepted | [API](docs/design/api_spec.md) |
 | D49 | A new address is saved automatically after an order; checkout lists the last 5 | No extra step for the shopper | Accepted | [wireframes](docs/design/05-wireframes-checkout.md) |
 | D50 | Test account passwords stay out of the repository | A public password would let anyone use the live admin account | Confirmed | [README](README.md) |
+| D51 | Product photos from Wikimedia Commons (public domain, CC0, CC BY, CC BY-SA), stored in the repository and credited | A store that looks real, with the right to use every picture | Accepted | [credits](docs/image-credits.md) |

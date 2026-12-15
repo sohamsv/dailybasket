@@ -105,3 +105,7 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 97 | 2026-12-15 | Checked | Secrets | No keys or passwords in tracked files, Git history or the browser bundle. Vercel returned no runtime log entries for the last hour. |
 | 98 | 2026-12-15 | Edited files | TODO.md, api_spec.md, 18-overview.md | Ticked Phase 5 except Submit, and the open questions; brought the documents in line with what was built. |
 | 99 | 2026-12-15 | Changed setting | GitHub repository | Making `sohamsv/dailybasket` public, as you approved. |
+| 100 | 2026-12-15 | Approved | Submission work | You approved CLAUDE.md, PLAN.md, the README sections, session logs with the key removed, the recipe servings fix, better pictures, and pushing to the public repository. |
+| 101 | 2026-12-15 | Replaced images | Live store and supabase/images | The 42 drawn pictures are replaced by photos from Wikimedia Commons, credited in docs/image-credits.md; the seed script uses them. |
+| 102 | 2026-12-15 | Edited code | Recipe to cart | The number of people named in the dish is now used; four if none is given. |
+| 103 | 2026-12-15 | Added files | CLAUDE.md, PLAN.md | Rules given during the build, and the build steps with the seven approved plans. |

@@ -4,7 +4,16 @@ An online grocery store where shoppers choose a 2-hour delivery slot, and each s
 
 **Live site:** https://dailybasket-tau.vercel.app
 
-Built with Next.js (TypeScript), Tailwind and shadcn/ui, Supabase (database, sign-in and images), Vercel, Gemini Flash, BigDataCloud and Playwright. Payment is simulated and no card details are collected.
+Payment is simulated and no card details are collected.
+
+## Tech stack
+
+- **App:** Next.js (TypeScript), Tailwind and shadcn/ui
+- **Database:** Supabase (Postgres), which also handles sign-in and product images
+- **Hosting:** Vercel
+- **AI:** Gemini Flash, for recipe to cart
+- **Location:** BigDataCloud
+- **Tests:** Playwright and Node's test runner
 
 ## Test accounts
 
@@ -24,6 +33,54 @@ Passwords are not kept in this repository and are shared separately. You can als
 | Checkout with a delivery slot, saved addresses, location and coupon FIRST10 | Set the order limit of each slot |
 | Order history, buy again and cancel | View orders by slot and move their status on |
 | Add a dish's ingredients, or a pasted shopping list, to the cart | |
+
+## What I added beyond the minimum
+
+The minimum is the eight core features with units, 2-hour slots, 10 orders per slot and the Rs 199 minimum. On top of that:
+
+**The suggested ideas, all six**
+
+- Roles and private pages, checked on the server and by database rules
+- "Use my location" to fill the city and pincode
+- AI recipe to cart, including "for 8" style serving sizes, with items not sold listed separately
+- Buy again, naming anything out of stock
+- Two substitutes for an out-of-stock product
+- Coupon codes (FIRST10), with a clear reason when a code is refused
+
+**Further features**
+
+- Paste a shopping list and get matching products, without AI
+- Cancel an order, which returns the stock and frees the slot place
+- Order status that the admin moves on and the shopper sees
+- Admin dashboard: orders and sales today, orders to pack, out of stock, slot bookings
+- Saved addresses at checkout
+- A progress bar to the minimum order, and places left on every slot
+- Real product photos, [credited](docs/image-credits.md)
+
+**Behind the screen**
+
+- One database function places an order, locking the slot and products so two shoppers cannot take the last place
+- Prices and discounts are worked out in the database, never taken from the page
+- Browser tests on phone and laptop sizes, with contrast, label, width and keyboard checks
+
+## Test list
+
+Run against the live site by the browser tests in [tests/e2e/](tests/e2e/).
+
+| # | What was checked | Result |
+| --- | --- | --- |
+| 1 | A cart below Rs 199 cannot check out, on the page or by direct request | Pass |
+| 2 | With a slot limit of 1, the slot shows Full after one order; two orders at once for the last place give only one success | Pass |
+| 3 | A new account fills a basket, picks a slot and orders; the slot is saved with the order | Pass |
+| 4 | A product added by the admin appears on the store | Pass |
+| 5 | Checkout with an empty cart is blocked | Pass |
+| 6 | A logged-out visitor who opens a private page is sent to log in | Pass |
+| 7 | A shopper who types an admin address gets "Page not found" | Pass |
+| 8 | A user cannot see or reorder another user's order by changing the id | Pass |
+| 9 | A wrong, expired, too-small or second-order coupon is refused with a reason | Pass |
+| 10 | Buy again skips an out-of-stock item and names it | Pass |
+
+"Use my location" is tested with a stand-in for the location service, not a real device.
 
 ## Tables
 
@@ -92,8 +149,11 @@ The browser tests read `.env.local`, create their own accounts, products and ord
 
 ## Documents
 
+- Rules given to Claude Code: [CLAUDE.md](CLAUDE.md)
+- Build plan: [PLAN.md](PLAN.md)
+- Claude Code session logs: [logs/](logs/)
 - Requirements: [PRD (export).md](PRD%20%28export%29.md)
 - Design: [docs/design/18-overview.md](docs/design/18-overview.md)
 - Decisions: [decisions.md](decisions.md)
-- Plan: [TODO.md](TODO.md)
+- Progress: [TODO.md](TODO.md)
 - Work log: [AUDIT_LOG.md](AUDIT_LOG.md)

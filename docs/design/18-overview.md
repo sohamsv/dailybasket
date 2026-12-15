@@ -71,7 +71,7 @@ Numbers refer to the documents in this folder. 02 is now [sitemap_urls.md](sitem
 | Cancellation | While Placed and before the slot starts |
 | Email confirmation | Off |
 | AI limit | 10 per user per day |
-| Image source | Own, Unsplash or Pexels photos |
+| Image source | Wikimedia Commons photos, [credited](../image-credits.md) |
 | Brand | Placeholder palette and fonts in [design_tokens.md](design_tokens.md) |
 
 ## 5. Not yet verified

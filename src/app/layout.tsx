@@ -26,6 +26,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" tabIndex={-1} className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-4 py-6 md:px-6">
           {children}
         </main>
+        <footer className="border-t py-4 text-center text-sm text-muted-foreground">
+          <a href="https://github.com/sohamsv/dailybasket/blob/main/docs/image-credits.md" className="underline">
+            Photo credits
+          </a>
+        </footer>
         <Toaster />
       </body>
     </html>
