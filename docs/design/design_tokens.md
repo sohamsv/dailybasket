@@ -2,30 +2,30 @@
 
 Covers PRD §10. No brand guidelines were available, so **everything here is a proposed placeholder** until replaced.
 
-**Direction:** fresh and calm. Green for actions, marigold for highlights, warm off-white backgrounds so product photos stand out. Version 1 is light mode only.
+**Direction:** quick delivery. Bright green for actions, a yellow banner for offers, and a white header over a near-white page so product photos stand out. Version 1 is light mode only.
 
 ## 1. Colours
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `background` | `#FAFAF7` | Page background |
-| `card`, `popover` | `#FFFFFF` | Cards, menus, dialogs |
-| `foreground` | `#1C2321` | Main text |
-| `muted` | `#F1F3EE` | Quiet panels, image placeholders |
+| `background` | `#FBFCF9` | Page background |
+| `card`, `popover` | `#FFFFFF` | Header, cards, menus, dialogs |
+| `foreground` | `#14210F` | Main text |
+| `muted` | `#F3F5F1` | Quiet panels, image placeholders |
 | `muted-foreground` | `#55605A` | Secondary text |
-| `primary` | `#1F6B45` | Main buttons, links, selected slot |
-| `primary-hover` | `#185637` | Hover and pressed state |
-| `secondary` | `#E4F0E8` | Secondary buttons, category chips |
-| `secondary-foreground` | `#14472E` | Text on `secondary` |
-| `accent` | `#F4B740` | Offers, coupon and progress highlights |
+| `primary` | `#0B7A34` | Main buttons, links, selected slot |
+| `primary-hover` | `#09652B` | Hover and pressed state |
+| `secondary` | `#E3F4E7` | Secondary buttons, category chips |
+| `secondary-foreground` | `#0A5C28` | Text on `secondary` |
+| `accent` | `#FFD21F` | Home banner and offers |
 | `destructive` | `#B3261E` | Errors, remove and cancel |
 | `warning` | `#FFF4D6` | Low stock and nearly full slots |
 | `warning-foreground` | `#7A4D00` | Text on `warning` |
-| `border` | `#D9DED6` | Dividers and card edges (decorative) |
+| `border` | `#E6EBE3` | Dividers and card edges (decorative) |
 | `input` | `#7C877F` | Form field outlines |
-| `ring` | `#1F6B45` | Keyboard focus ring |
+| `ring` | `#0B7A34` | Keyboard focus ring |
 
-Text on `primary` and `destructive` is `#FFFFFF`. Text on `accent` is `#1C2321`.
+Text on `primary` and `destructive` is `#FFFFFF`. Text on `accent` is `#14210F`.
 
 ## 2. Contrast
 
@@ -33,16 +33,16 @@ Calculated with the WCAG formula. Text needs 4.5:1; field outlines and focus rin
 
 | Pair | Ratio |
 | --- | --- |
-| `foreground` on `background` | 15.31 |
-| `muted-foreground` on `muted` | 5.86 |
-| White on `primary` | 6.47 |
-| White on `primary-hover` | 8.66 |
-| `secondary-foreground` on `secondary` | 9.10 |
-| `foreground` on `accent` | 8.91 |
+| `foreground` on `background` | 16.26 |
+| `muted-foreground` on `muted` | 5.97 |
+| White on `primary` | 5.46 |
+| White on `primary-hover` | 7.22 |
+| `secondary-foreground` on `secondary` | 7.13 |
+| `foreground` on `accent` | 11.55 |
 | White on `destructive` | 6.54 |
 | `warning-foreground` on `warning` | 6.63 |
-| `primary` on `background` | 6.18 |
-| `input` outline on `background` | 3.57 |
+| `primary` on `background` | 5.30 |
+| `input` outline on `background` | 3.62 |
 
 `accent` is a fill colour only; never use it for text on a light background. Never show state by colour alone: add a label such as "Full" or "Out of stock".
 
@@ -93,4 +93,4 @@ Money is written as `Rs 199`, matching the PRD.
 
 The variables are in [design-tokens.css](design-tokens.css), to be imported from `globals.css` in Phase 1.
 
-shadcn/ui uses `accent` for hover backgrounds in menus and ghost buttons. In Phase 1, point those components to `muted` so that marigold stays a highlight.
+shadcn/ui uses `accent` for hover backgrounds in menus and ghost buttons. In Phase 1, point those components to `muted` so that yellow stays a highlight.

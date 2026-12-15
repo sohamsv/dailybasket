@@ -8,10 +8,10 @@ import { getCart, getCategories, popularProducts } from "@/lib/catalogue";
 export default function Home() {
   return (
     <div className="flex flex-col gap-8">
-      <section className="flex flex-col items-start gap-3 rounded-lg bg-secondary p-6 text-secondary-foreground">
+      <section className="flex flex-col items-start gap-3 rounded-lg bg-accent p-6 text-accent-foreground">
         <h1 className="text-2xl font-bold md:text-[32px]">Fill your basket. Pick your slot.</h1>
         <p>Fresh groceries, at the time you choose.</p>
-        <Button asChild>
+        <Button asChild className="bg-foreground text-background hover:bg-foreground/85">
           <Link href="/products">Shop now</Link>
         </Button>
       </section>

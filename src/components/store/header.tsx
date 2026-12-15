@@ -69,7 +69,7 @@ export async function Header() {
 
 export function HeaderBar({ children }: { children?: React.ReactNode }) {
   return (
-    <header className="border-b bg-background">
+    <header className="border-b bg-card">
       <div className="mx-auto flex min-h-16 w-full max-w-[1200px] flex-wrap items-center gap-x-3 px-4 md:flex-nowrap md:px-6">
         <Link href="/" className="flex h-16 items-center font-heading text-lg font-bold text-primary">
           DailyBasket

@@ -78,3 +78,4 @@ What was decided and why. Actions taken on files are recorded separately in [AUD
 | D49 | A new address is saved automatically after an order; checkout lists the last 5 | No extra step for the shopper | Accepted | [wireframes](docs/design/05-wireframes-checkout.md) |
 | D50 | Test account passwords stay out of the repository | A public password would let anyone use the live admin account | Confirmed | [README](README.md) |
 | D51 | Product photos from Wikimedia Commons (public domain, CC0, CC BY, CC BY-SA), stored in the repository and credited | A store that looks real, with the right to use every picture | Accepted | [credits](docs/image-credits.md) |
+| D52 | Quick delivery colours: bright green, yellow banner, white header; layout, wording and features unchanged. Replaces the colours in D18; fonts stay | You chose it from five mockups | Confirmed | [tokens](docs/design/design_tokens.md) |

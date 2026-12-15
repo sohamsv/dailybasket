@@ -113,3 +113,5 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 105 | 2026-12-15 | Checked | Live site | 47 browser tests pass, including the empty-cart check; one is skipped on the phone size. No test data remains. |
 | 106 | 2026-12-15 | Added files | logs/ | Session logs made from the session record; keys, passwords, tokens and personal email addresses removed. |
 | 107 | 2026-12-15 | Added file | logs/export.txt | Your /export of the session, with one email address removed; it covers Phase 5 and the submission work. |
+| 108 | 2026-12-15 | Created mockups | Private design page (not in the project) | Five home-page styles for you to compare. |
+| 109 | 2026-12-15 | Changed colours | Design tokens, home banner, header, design documents | You chose quick delivery, colours only; features, layout and wording are unchanged. |

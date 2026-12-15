@@ -1,28 +1,28 @@
-/* DailyBasket design tokens (placeholder brand). See design_tokens.md. */
+/* DailyBasket design tokens (quick delivery colours, placeholder brand). See design_tokens.md. */
 
 :root {
-  --background: #fafaf7;
-  --foreground: #1c2321;
+  --background: #fbfcf9;
+  --foreground: #14210f;
   --card: #ffffff;
-  --card-foreground: #1c2321;
+  --card-foreground: #14210f;
   --popover: #ffffff;
-  --popover-foreground: #1c2321;
-  --primary: #1f6b45;
-  --primary-hover: #185637;
+  --popover-foreground: #14210f;
+  --primary: #0b7a34;
+  --primary-hover: #09652b;
   --primary-foreground: #ffffff;
-  --secondary: #e4f0e8;
-  --secondary-foreground: #14472e;
-  --muted: #f1f3ee;
+  --secondary: #e3f4e7;
+  --secondary-foreground: #0a5c28;
+  --muted: #f3f5f1;
   --muted-foreground: #55605a;
-  --accent: #f4b740;
-  --accent-foreground: #1c2321;
+  --accent: #ffd21f;
+  --accent-foreground: #14210f;
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
   --warning: #fff4d6;
   --warning-foreground: #7a4d00;
-  --border: #d9ded6;
+  --border: #e6ebe3;
   --input: #7c877f;
-  --ring: #1f6b45;
+  --ring: #0b7a34;
   --radius: 0.625rem;
 }
 
