@@ -12,7 +12,7 @@ export function SearchBox() {
 export function SearchForm({ initial = "" }: { initial?: string }) {
   return (
     <Form action="/products" role="search" className="order-last w-full pb-3 md:order-none md:min-w-0 md:max-w-md md:flex-1 md:pb-0">
-      <Input type="search" name="q" defaultValue={initial} aria-label="Search groceries" placeholder="Search groceries..." />
+      <Input type="search" name="q" defaultValue={initial} aria-label="Search groceries" placeholder="Search groceries..." className="rounded-xl bg-muted" />
     </Form>
   );
 }

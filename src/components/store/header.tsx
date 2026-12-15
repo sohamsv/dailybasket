@@ -12,7 +12,7 @@ export async function Header() {
   const cart = await getCart();
   const count = cart ? [...cart.values()].reduce((sum, quantity) => sum + quantity, 0) : 0;
   const cartCount = cart && (
-    <Link href="/cart" className="flex h-11 items-center px-2 text-sm font-medium whitespace-nowrap" aria-label={`Cart, ${count} items`}>
+    <Link href="/cart" className="flex h-11 items-center rounded-xl bg-primary px-4 text-sm font-bold whitespace-nowrap text-primary-foreground hover:bg-primary-hover" aria-label={`Cart, ${count} items`}>
       Cart ({count})
     </Link>
   );
@@ -71,8 +71,8 @@ export function HeaderBar({ children }: { children?: React.ReactNode }) {
   return (
     <header className="border-b bg-card">
       <div className="mx-auto flex min-h-16 w-full max-w-[1200px] flex-wrap items-center gap-x-3 px-4 md:flex-nowrap md:px-6">
-        <Link href="/" className="flex h-16 items-center font-heading text-lg font-bold text-primary">
-          DailyBasket
+        <Link href="/" className="flex h-16 items-center font-heading text-2xl font-extrabold tracking-tight">
+          Daily<span className="text-primary">Basket</span>
         </Link>
         <Suspense fallback={<SearchForm />}>
           <SearchBox />

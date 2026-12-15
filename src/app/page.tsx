@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ProductGrid, ProductGridSkeleton } from "@/components/store/product-grid";
@@ -5,26 +6,36 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCart, getCategories, popularProducts } from "@/lib/catalogue";
 
+// Category photos kept with the app (public/home), credited in docs/image-credits.md.
+const PHOTOS = new Set(["fruits-veg", "dairy", "staples", "snacks", "beverages", "household"]);
+const ROUND = "rounded-full border-4 border-card object-cover shadow-md";
+
 export default function Home() {
   return (
     <div className="flex flex-col gap-8">
-      <section className="flex flex-col items-start gap-3 rounded-lg bg-accent p-6 text-accent-foreground">
-        <h1 className="text-2xl font-bold md:text-[32px]">Fill your basket. Pick your slot.</h1>
-        <p>Fresh groceries, at the time you choose.</p>
-        <Button asChild className="bg-foreground text-background hover:bg-foreground/85">
-          <Link href="/products">Shop now</Link>
-        </Button>
+      <section className="flex items-center justify-between gap-6 overflow-hidden rounded-3xl bg-accent p-6 text-accent-foreground md:p-10">
+        <div className="flex flex-col items-start gap-3">
+          <h1 className="text-3xl leading-tight font-extrabold tracking-tight md:max-w-md md:text-5xl">Fill your basket. Pick your slot.</h1>
+          <p>Fresh groceries, at the time you choose.</p>
+          <Button asChild size="lg" className="rounded-xl bg-foreground px-6 font-bold text-background hover:bg-foreground/85">
+            <Link href="/products">Shop now</Link>
+          </Button>
+        </div>
+        <div className="hidden shrink-0 items-center gap-4 md:flex">
+          <Image src="/home/hero-tomato.jpg" alt="" width={420} height={420} loading="eager" className={`size-52 ${ROUND}`} />
+          <Image src="/home/hero-juice.jpg" alt="" width={420} height={420} loading="eager" className={`size-40 ${ROUND}`} />
+        </div>
       </section>
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">Shop by category</h2>
-        <Suspense fallback={<Skeleton className="h-24" />}>
+        <h2 className="text-xl font-extrabold">Shop by category</h2>
+        <Suspense fallback={<Skeleton className="h-28" />}>
           <Categories />
         </Suspense>
       </section>
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold">Popular picks</h2>
-          <Link href="/products" className="font-medium text-primary underline">
+          <h2 className="text-xl font-extrabold">Popular picks</h2>
+          <Link href="/products" className="font-semibold text-primary underline">
             See all products
           </Link>
         </div>
@@ -39,13 +50,21 @@ export default function Home() {
 async function Categories() {
   const categories = await getCategories();
   return (
-    <ul className="grid grid-cols-2 gap-3 md:grid-cols-6">
+    <ul className="grid grid-cols-3 gap-4 md:grid-cols-6">
       {categories.map((category) => (
         <li key={category.slug}>
-          <Link
-            href={`/products?category=${category.slug}`}
-            className="flex min-h-16 items-center justify-center rounded-lg border bg-card p-3 text-center font-medium hover:bg-muted"
-          >
+          <Link href={`/products?category=${category.slug}`} className="group flex flex-col items-center gap-2 rounded-2xl py-1 text-center text-sm font-semibold">
+            {PHOTOS.has(category.slug) ? (
+              <Image
+                src={`/home/${category.slug}.jpg`}
+                alt=""
+                width={260}
+                height={260}
+                className={`aspect-square size-24 transition-transform group-hover:scale-105 md:size-32 ${ROUND}`}
+              />
+            ) : (
+              <span className={`size-24 bg-secondary md:size-32 ${ROUND}`} />
+            )}
             {category.name}
           </Link>
         </li>

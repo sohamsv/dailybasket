@@ -115,3 +115,5 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 107 | 2026-12-15 | Added file | logs/export.txt | Your /export of the session, with one email address removed; it covers Phase 5 and the submission work. |
 | 108 | 2026-12-15 | Created mockups | Private design page (not in the project) | Five home-page styles for you to compare. |
 | 109 | 2026-12-15 | Changed colours | Design tokens, home banner, header, design documents | You chose quick delivery, colours only; features, layout and wording are unchanged. |
+| 110 | 2026-12-15 | Changed layout | Home, header, footer, product cards | You asked for the full quick delivery look, not colours only; wording and features are unchanged. |
+| 111 | 2026-12-15 | Stopped a test run | Live tests of the colour-only version | Replaced by the new layout; to be run once on the final version. |

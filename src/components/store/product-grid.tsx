@@ -14,17 +14,19 @@ export function ProductGrid({ products, cart }: { products: Product[]; cart: Map
     <ul className={GRID}>
       {products.map((product) => (
         <li key={product.id}>
-          <Card className="h-full py-3">
+          <Card className="h-full rounded-2xl py-3 shadow-none ring-border transition-shadow hover:shadow-md">
             <CardContent className="flex h-full flex-col items-start gap-1 px-3">
               <Link href={`/products/${product.id}`} className="w-full">
                 <ProductImage product={product} sizes="(min-width: 1024px) 270px, 45vw" />
-                <span className="mt-2 block font-medium">{product.name}</span>
+                <span className="mt-2 block leading-snug font-semibold">{product.name}</span>
               </Link>
               <span className="text-sm text-muted-foreground">{product.unit}</span>
-              <span className="font-bold">Rs {product.price}</span>
-              <StockBadge stock={product.stock} />
-              <div className="mt-auto pt-2">
+              {/* Cards only mention stock when it matters; the product page always shows it. */}
+              {product.stock <= 5 && <StockBadge stock={product.stock} />}
+              <div className="mt-auto flex w-full flex-col gap-2 pt-2">
+                <span className="text-base font-extrabold">Rs {product.price}</span>
                 <AddToCartButton
+                  outlined
                   productId={product.id}
                   name={product.name}
                   stock={product.stock}

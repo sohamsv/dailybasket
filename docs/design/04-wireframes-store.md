@@ -4,6 +4,15 @@ Header and navigation, home, products and product detail, for phone and laptop. 
 
 `[ Button ]` is a button, `( chip )` a filter chip, `[img]` a product image and `▼` a menu.
 
+## Look: quick delivery
+
+Chosen from five mockups. The wireframes below give the order of content; this is how it is styled.
+
+- White header with a two-tone logo, a rounded search box and a green cart button.
+- Home: a yellow banner with the heading, a dark "Shop now" button and two round photos (laptop only); categories as round photos, 3 across on phone and 6 on laptop.
+- Product cards: rounded, with the price above a full-width outlined "Add" button. A stock label shows only when stock is low or gone; the product page always shows it.
+- White footer with the logo, tagline and photo credits.
+
 ## 1. Header and navigation
 
 ### Phone

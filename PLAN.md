@@ -13,7 +13,7 @@
 | 4 | Buy again, substitutes, coupons, recipe to cart, location | F14–F18 | All work on the live site |
 | 5 | Progress bar, order status, cancel, shopping list, saved addresses, testing, README | F19–F23 | All tests pass on the live site |
 | 6 | Submission: product photos, this file, CLAUDE.md, logs, test list | | Everything the brief asks for is in the repository |
-| 7 | New colours (quick delivery), chosen from five mockups | | Contrast checks and all tests pass on the live site |
+| 7 | New look (quick delivery colours and layout), chosen from five mockups | | Contrast checks and all tests pass on the live site |
 
 ## Appendix: the approved plans
 

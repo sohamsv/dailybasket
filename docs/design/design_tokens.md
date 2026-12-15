@@ -68,7 +68,7 @@ Prices and totals use tabular numbers so that columns line up.
 ## 4. Spacing, shape and layout
 
 - **Spacing:** steps of 4px (4, 8, 12, 16, 24, 32, 48).
-- **Corners:** 10px base radius; chips are fully rounded.
+- **Corners:** 12px base radius; product cards 16px, the home banner 24px; category photos and chips are fully rounded.
 - **Shadows:** light shadow on menus and dialogs only; cards use a border.
 - **Touch targets:** at least 44 × 44px.
 - **Page width:** 1200px maximum; side padding 16px on phone, 24px on laptop.

@@ -13,6 +13,7 @@ UI components drawn from the wireframes (documents [04](04-wireframes-store.md) 
 | `Header` | S | user, cartCount | All pages | |
 | `MobileMenu` | C | user | All pages (phone) | sheet |
 | `SearchBox` | C | initialQuery | Header | input |
+| Footer (in `app/layout.tsx`) | S | | All pages | |
 | `CategoryFilter` | C | categories, selected | Products | radio-group |
 | `ProductCard` | S | product, cartQuantity | Home, products, substitutes | card |
 | `ProductGrid` | S | products | Home, products | |

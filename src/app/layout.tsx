@@ -26,10 +26,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" tabIndex={-1} className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-4 py-6 md:px-6">
           {children}
         </main>
-        <footer className="border-t py-4 text-center text-sm text-muted-foreground">
-          <a href="https://github.com/sohamsv/dailybasket/blob/main/docs/image-credits.md" className="underline">
-            Photo credits
-          </a>
+        <footer className="mt-6 border-t bg-card">
+          <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-2 px-4 py-6 text-sm text-muted-foreground md:px-6">
+            <p>
+              <span className="font-heading text-base font-extrabold text-foreground">
+                Daily<span className="text-primary">Basket</span>
+              </span>{" "}
+              · Fresh groceries, at the time you choose.
+            </p>
+            <a href="https://github.com/sohamsv/dailybasket/blob/main/docs/image-credits.md" className="underline">
+              Photo credits
+            </a>
+          </div>
         </footer>
         <Toaster />
       </body>

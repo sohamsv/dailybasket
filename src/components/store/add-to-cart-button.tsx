@@ -7,22 +7,25 @@ import { setCartQuantity } from "@/actions/cart";
 import { Button } from "@/components/ui/button";
 import { MESSAGES } from "@/lib/errors";
 
-type Props = { productId: number; name: string; stock: number; inCart: number | null; label?: string };
+type Props = { productId: number; name: string; stock: number; inCart: number | null; label?: string; outlined?: boolean };
 
 /** `inCart` is null for visitors, who are sent to log in and back. */
-export function AddToCartButton({ productId, name, stock, inCart, label = "Add" }: Props) {
+export function AddToCartButton({ productId, name, stock, inCart, label = "Add", outlined }: Props) {
   const [pending, startTransition] = useTransition();
+  const look = outlined
+    ? ({ variant: "outline", className: "w-full rounded-xl border-primary bg-card font-bold text-primary hover:bg-secondary hover:text-secondary-foreground" } as const)
+    : ({ className: "rounded-xl font-bold" } as const);
 
   if (stock === 0) {
     return (
-      <Button disabled aria-label={`${name} is out of stock`}>
+      <Button {...look} disabled aria-label={`${name} is out of stock`}>
         {label}
       </Button>
     );
   }
   if (inCart === null) {
     return (
-      <Button asChild>
+      <Button {...look} asChild>
         <Link href={`/login?next=/products/${productId}`} aria-label={`Add ${name} to cart`}>
           {label}
         </Link>
@@ -31,6 +34,7 @@ export function AddToCartButton({ productId, name, stock, inCart, label = "Add" 
   }
   return (
     <Button
+      {...look}
       disabled={pending || inCart >= stock}
       aria-label={`Add ${name} to cart`}
       onClick={() =>

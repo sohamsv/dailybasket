@@ -1,6 +1,6 @@
 # DailyBasket: Image credits
 
-The product photos come from [Wikimedia Commons](https://commons.wikimedia.org). Each was cropped to a square and compressed; photos under a CC BY-SA licence are shared here under that same licence. Brands visible in a photo belong to their owners and do not endorse this project.
+The product photos come from [Wikimedia Commons](https://commons.wikimedia.org). Each was cropped to a square and compressed; photos under a CC BY-SA licence are shared here under that same licence. The category and banner pictures in `public/home/` are smaller copies of these. Brands visible in a photo belong to their owners and do not endorse this project.
 
 | File (in `supabase/images/`) | Original | Author | Licence |
 | --- | --- | --- | --- |
