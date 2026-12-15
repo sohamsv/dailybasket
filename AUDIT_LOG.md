@@ -101,3 +101,7 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 93 | 2026-12-15 | Checked | Phase 5, local build | Lint, build, 9 unit tests and 44 browser tests pass, with contrast, label, width and keyboard checks; screenshots reviewed. |
 | 94 | 2026-12-15 | Edited file | Progress bars | Empty bars had a dark track and looked full; the track is now light. |
 | 95 | 2026-12-15 | Rewrote file | README.md | Setup, test account emails without passwords, tables and important clicks. |
+| 96 | 2026-12-15 | Checked | Live site | 45 browser tests pass, including a real dish through Gemini; one test is skipped on the phone size. No test data remains. |
+| 97 | 2026-12-15 | Checked | Secrets | No keys or passwords in tracked files, Git history or the browser bundle. Vercel returned no runtime log entries for the last hour. |
+| 98 | 2026-12-15 | Edited files | TODO.md, api_spec.md, 18-overview.md | Ticked Phase 5 except Submit, and the open questions; brought the documents in line with what was built. |
+| 99 | 2026-12-15 | Changed setting | GitHub repository | Making `sohamsv/dailybasket` public, as you approved. |

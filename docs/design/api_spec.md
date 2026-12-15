@@ -1,6 +1,6 @@
 # DailyBasket: API specification
 
-There is no public REST API. Covers PRD §2, §4 and §10. Pages read data in server components; changes go through server actions. Every action validates its input and checks the user again, whatever the page showed. The SQL has been run and tested locally; the server actions are not built yet.
+There is no public REST API. Covers PRD §2, §4 and §10. Pages read data in server components; changes go through server actions. Every action validates its input and checks the user again, whatever the page showed.
 
 ## 1. Actions
 
@@ -18,10 +18,11 @@ There is no public REST API. Covers PRD §2, §4 and §10. Pages read data in se
 | `cancelOrder` | order | Owner | Calls `cancel_order` | F21 |
 | `findIngredients` | dish | User | Recipe to cart, see [16](16-recipe-to-cart.md) | F17 |
 | `matchList` | text | User | Matches lines to product names, without AI | F22 |
-| `saveAddress` | address | User | Saves a new address after an order | F23 |
 | `saveProduct` | product fields, image | Admin | Adds or edits, then refreshes store pages | F8 |
 | `setSlotLimit` | slot, limit | Admin | Updates capacity | F10 |
 | `setOrderStatus` | order, status | Admin | Calls `set_order_status` | F20 |
+
+A new address is saved by `placeOrder` after a successful order (F23).
 
 `buyAgain` reads the order through row-level security and also checks that the user owns it, so an admin cannot reorder someone else's.
 
@@ -99,7 +100,6 @@ Actions return `{ ok: true, data }` or `{ ok: false, code, details }`. Unknown e
 | `cancelOrder` | none | `NOT_FOUND`, `CANNOT_CANCEL` |
 | `findIngredients` | `{ inStore[], outOfStock[], notSold[] }` | `INVALID_INPUT`, `NOT_A_DISH`, `AI_LIMIT`, `AI_FAILED` |
 | `matchList` | `{ inStore[], outOfStock[], notSold[] }` | `INVALID_INPUT` |
-| `saveAddress` | `{ addressId }` | `ADDRESS_INVALID` |
 | `saveProduct` | `{ productId }` | `INVALID_INPUT`, `IMAGE_INVALID` |
 | `setSlotLimit` | `{ capacity }` | `INVALID_INPUT` |
 | `setOrderStatus` | `{ status }` | `BAD_STATUS`, `STATUS_CHANGED` |

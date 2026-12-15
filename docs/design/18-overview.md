@@ -60,9 +60,9 @@ Numbers refer to the documents in this folder. 02 is now [sitemap_urls.md](sitem
 | F22 Shopping list | 06, 14 |
 | F23 Saved addresses | 05, 10, 14 |
 
-## 4. Defaults awaiting your confirmation
+## 4. Confirmed defaults
 
-| Decision | Current default |
+| Decision | Default |
 | --- | --- |
 | Slot times and closing | Six 2-hour slots, 8 AM–8 PM; close at start |
 | Minimum order | Rs 199 before discount |

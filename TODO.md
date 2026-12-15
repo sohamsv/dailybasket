@@ -6,11 +6,11 @@ Source: [PRD (export).md](PRD%20%28export%29.md).
 
 ## Open questions (settle during design)
 
-- [ ] **Brand:** PRD §10 points to a "Brand section of the first tab", which is not in the export. Get the colours, fonts and on-screen lines.
-- [ ] Confirm the **(proposed)** defaults: slot times and closing rule, minimum counted before discount, FIRST10, no delivery fee, cancel rule, email confirmation off.
-- [ ] FIRST10: choose the expiry date. The PRD says "above Rs 499", so exactly Rs 499 does not qualify.
-- [ ] F13 is P1 but scheduled with P0 in Phase 2. Suggested: keep it there, because admin checks are needed as soon as F8 exists.
-- [ ] AI request limit: choose the number per user. It needs a table the data model does not list (`ai_requests`).
+- [x] **Brand:** PRD §10 points to a "Brand section of the first tab", which is not in the export. Get the colours, fonts and on-screen lines.
+- [x] Confirm the **(proposed)** defaults: slot times and closing rule, minimum counted before discount, FIRST10, no delivery fee, cancel rule, email confirmation off.
+- [x] FIRST10: choose the expiry date. The PRD says "above Rs 499", so exactly Rs 499 does not qualify.
+- [x] F13 is P1 but scheduled with P0 in Phase 2. Suggested: keep it there, because admin checks are needed as soon as F8 exists.
+- [x] AI request limit: choose the number per user. It needs a table the data model does not list (`ai_requests`).
 
 ## Phase 0: Design
 
@@ -86,17 +86,17 @@ Source: [PRD (export).md](PRD%20%28export%29.md).
 ## Phase 5: Extras, testing, submission
 
 ### P2, in order
-- [ ] F19: minimum-order progress bar and places left per slot
-- [ ] F20: admin changes order status; shopper sees it; admin dashboard
-- [ ] F21: cancel order; slot place and stock return
-- [ ] F22: paste a shopping list
-- [ ] F23: saved addresses
+- [x] F19: minimum-order progress bar and places left per slot
+- [x] F20: admin changes order status; shopper sees it; admin dashboard
+- [x] F21: cancel order; slot place and stock return
+- [x] F22: paste a shopping list
+- [x] F23: saved addresses
 
 ### Testing and submission
-- [ ] Playwright tests for sign up to order, slot limit, minimum and access control
-- [ ] Check phone and laptop layouts, keyboard access, contrast
-- [ ] Check no keys are in GitHub or logs
-- [ ] Write the README (setup, test accounts, tables, important clicks)
+- [x] Playwright tests for sign up to order, slot limit, minimum and access control
+- [x] Check phone and laptop layouts, keyboard access, contrast
+- [x] Check no keys are in GitHub or logs
+- [x] Write the README (setup, test accounts, tables, important clicks)
 - [ ] Submit
 
 ## Demo preparation
