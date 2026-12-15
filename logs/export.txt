@@ -1,0 +1,720 @@
+ ▐▛███▛█   Claude Code v2.1.322
+▝▜██████▀  Sonnet 5.5 · Claude Pro
+ ▝▝   ▝▝   D:\MASAI AI residency\Evaluation 1
+
+  ⎿  Referenced file tests\e2e\extras.spec.ts
+  ⎿  Referenced file tests\recipe.test.ts
+  ⎿  Referenced file src\components\checkout\checkout-form.tsx
+  ⎿  Referenced file src\app\(account)\orders\[id]\page.tsx
+  ⎿  Referenced file src\app\(account)\orders\page.tsx
+
+  Ran 1 shell command (ctrl+o to expand)
+  ⎿  Plan file referenced (~\.claude\plans\eager-weaving-stonebrake
+     r-of-b44983bc-94e0-4f62-81c1-49b4b495d119.md)
+
+● Phase 4 is finished and live at https://dailybasket-tau.vercel.app. Its boxes
+  are ticked in TODO.md, and the audit log is updated, committed and pushed.
+
+  What's new:
+  - Coupons: enter FIRST10 at checkout; wrong, expired or already-used codes get
+    an explanation.
+  - Buy again: reorders a past order, names anything that was skipped and
+    suggests substitutes.
+  - Substitutes: out-of-stock products show up to two similar ones.
+  - Recipe to cart: type a dish, review the ingredients, then add them. It's
+    limited to 10 requests per person per day.
+  - Use my location: fills in city and pincode at checkout.
+
+  Test results: on the live site, 31 browser tests passed, including a real dish
+  through Gemini. One was skipped: that Gemini test on the phone screen size.
+  No test data is left in the database.
+
+  One thing for you to try: open checkout on your phone and tap Use my location.
+  The tests faked the location lookup, so it hasn't been tried with a real
+  device. Check that the city and pincode it fills in are right.
+
+  Phase 5 (extra features, testing and submission) is next. Say "start phase 5"
+  when you're ready.
+
+❯ start phase 5                                                                 
+
+● Entered plan mode
+  Claude is now exploring and designing an implementation approach.
+
+  Read 2 files, ran 5 shell commands (ctrl+o to expand)
+
+● I've reviewed the Phase 5 designs and code, and the database already supports
+  cancellations, status changes and saved addresses, so it's mainly screen work.
+  I have two questions for you before I write the plan. · summary
+
+● User answered Claude's questions:
+  ⎿  · The README for Phase 5 should list test accounts. Where should the 
+     passwords for the live admin and shopper accounts go? → Keep out of Git 
+     (Recommended)
+     · TODO.md ends with "Submit". Who does the submission? → Make the repo 
+     public
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Updated plan
+  ⎿  /plan to preview
+
+● User approved Claude's plan
+  ⎿  Plan saved to: ~\.claude\plans\eager-weaving-stonebraker-of-b4
+     4983bc-94e0-4f62-81c1-49b4b495d119.md · /plan to edit
+     Phase 5: Extras, testing, submission
+
+     Context
+
+     Phases 1–4 are live and tested. Phase 5 (TODO.md) adds the P2 features
+     F19–F23, finishes testing and documentation, and gets the project ready for
+     you to submit. You chose: account passwords stay out of Git, you submit,
+     and the repository becomes public.
+
+     No database changes are expected: cancel_order, set_order_status and the
+     addresses table are already live.
+
+     Build (all of it first, in PRD order)
+
+     1. F19, minimum-order bar: a progress bar on the cart towards Rs 199.
+        Places left per slot already show at checkout.
+     2. F20, order status and dashboard:
+        - One "next status" button per order on /admin/orders (setOrderStatus in
+          src/actions/orders.ts), plus the status filter from design 07. The
+          shopper's order page already shows the status.
+        - /admin becomes the dashboard: orders today, sales today, to pack, out
+          of stock, today's slots. Add "Dashboard" to the admin menu.
+     3. F21, cancel order: cancelOrder action and a button with a confirm dialog
+        (native <dialog>) on the order page, shown only while Placed and before
+        the slot starts.
+     4. F22, paste a shopping list: a second tab on /recipe, no AI. matchList
+        reads lines like "2 kg rice" or "milk" and matches product names; if
+        several fit, it picks the cheapest one in stock. It reuses packCount
+        (src/lib/recipe.ts) and the results list in recipe-form.tsx, so you
+        review before adding.
+     5. F23, saved addresses: placeOrder saves a new address after a successful
+        order (no duplicates). Checkout offers saved addresses or "New address".
+
+     Test once
+
+     - npm run lint, npm run build, unit tests (including list matching).
+     - New browser tests for F19–F23 with all existing ones (which cover sign up
+       to order, slot limit, minimum and access control), locally and then on
+       the live URL.
+     - Phone and laptop: screenshots of each page, which I look at; a
+       keyboard-only run of signup to order; an automated contrast and label
+       check (adds the dev package @axe-core/playwright). Fix what these find.
+     - Test data is my own and deleted afterwards.
+
+     Release
+
+     1. README: setup, test account emails (no passwords), tables, important
+        clicks, live URL.
+     2. Secrets check: tracked files and full Git history, the browser bundle,
+        and Vercel logs. The history check so far found no keys or passwords.
+     3. Records: AUDIT_LOG.md, decisions.md (D39 changes to public), TODO ticks
+        after the live run. TODO "Open questions" are ticked and D01–D08 marked
+        confirmed, as built: approving this plan confirms them.
+     4. Commit and push.
+     5. Make sohamsv/dailybasket public, only if step 2 is clean. Anyone will be
+        able to read the code, documents, audit log and full history, including
+        your commit email [email removed].
+
+     Left for you
+
+     - Submit the live URL and repository link; send the account passwords (the
+       SEED_ lines in .env.local) to the reviewer privately.
+     - TODO "Demo preparation" (open the site the day before, rehearse).
+     - Removing everything from your PC comes after submission, when you ask.
+       Save the passwords first.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+● Unit tests, lint and build pass. Next come the browser tests for the new
+  features, plus the accessibility, keyboard and layout checks.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● While the browser tests run, I'll draft the README.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Write(README.md)
+  ⎿  Added 77 lines, removed 6 lines
+       1  # DailyBasket
+       2  
+       3 -Online grocery store with limited 2-hour delivery slots.       
+       3 +An online grocery store where shoppers choose a 2-hour delivery
+         + slot, and each slot accepts a limited number of orders.       
+       4  
+       5 -- Requirements: [PRD (export).md](PRD%20%28export%29.md)       
+       6 -- Design: [docs/design/18-overview.md](docs/design/18-overview.
+         -md)                                                            
+       7 -- Decisions: [decisions.md](decisions.md)                      
+       8 -- Plan: [TODO.md](TODO.md)                                     
+       5 +**Live site:** https://dailybasket-tau.vercel.app              
+       6  
+       7 +Built with Next.js (TypeScript), Tailwind and shadcn/ui, Supaba
+         +se (database, sign-in and images), Vercel, Gemini Flash, BigDat
+         +aCloud and Playwright. Payment is simulated and no card details
+         + are collected.                                                
+       8 +                                                               
+       9 +## Test accounts                                               
+      10 +                                                               
+      11 +| Role | Email |                                               
+      12 +| --- | --- |                                                  
+      13 +| Admin | admin@example.com |                                  
+      14 +| Shopper | shopper@example.com |                              
+      15 +                                                               
+      16 +Passwords are not kept in this repository and are shared separa
+         +tely. You can also create your own shopper account on the sign-
+         +up page.                                                       
+      17 +                                                               
+      18 +## What it does                                                
+      19 +                                                               
+      20 +| Shopper | Admin |                                            
+      21 +| --- | --- |                                                  
+      22 +| Browse, search and filter products | Dashboard with today's o
+         +rders, sales and slots |                                       
+      23 +| Cart with a progress bar to the Rs 199 minimum | Add and edit
+         + products with images |                                        
+      24 +| Checkout with a delivery slot, saved addresses, location and 
+         +coupon FIRST10 | Set the order limit of each slot |            
+      25 +| Order history, buy again and cancel | View orders by slot and
+         + move their status on |                                        
+      26 +| Add a dish's ingredients, or a pasted shopping list, to the c
+         +art | |                                                        
+      27 +                                                               
+      28 +## Tables                                                      
+      29 +                                                               
+      30 +| Table | Why it exists |                                      
+      31 +| --- | --- |                                                  
+      32 +| profiles | Name and role for each login account |            
+      33 +| categories | Groups products for browsing and substitutes |  
+      34 +| products | What is sold, its price and how many are left |   
+      35 +| cart_items | Each shopper's basket, saved between visits |   
+      36 +| addresses | Past addresses to pick again |                   
+      37 +| delivery_slots | Each day's time windows and their limits |  
+      38 +| orders | Who ordered, when it arrives, the totals and status 
+         +|                                                              
+      39 +| order_items | What was bought, at the price paid |           
+      40 +| coupons | Discount codes and their rules |                   
+      41 +| ai_requests | Counts recipe requests to enforce the daily lim
+         +it |                                                           
+      42 +                                                               
+      43 +Columns and constraints are in [data_model.md](docs/design/data
+         +_model.md).                                                    
+      44 +                                                               
+      45 +## Important clicks                                            
+      46 +                                                               
+      47 +| Click | What happens |                                       
+      48 +| --- | --- |                                                  
+      49 +| Create account | Supabase creates the login; a trigger create
+         +s the profile; the session starts |                            
+      50 +| Add to cart | The row is saved for this user; the database re
+         +fuses more than the stock |                                    
+      51 +| Apply coupon | The database checks the code against the cart 
+         +and returns the discount |                                     
+      52 +| Pay | `place_order` locks the cart, slot and products, checks
+         + every rule, saves the order, reduces stock and empties the car
+         +t in one transaction; the address is then saved |              
+      53 +| Buy again | Past items are added at today's prices; unavailab
+         +le ones are named and substitutes offered |                    
+      54 +| Cancel order | Allowed while Placed and before the slot start
+         +s; stock returns and the place is freed |                      
+      55 +| Find ingredients | The daily limit is checked, Gemini is aske
+         +d, the answer is validated, and the shopper reviews it |       
+      56 +| Find items | Each line of the list is matched to a product na
+         +me, without AI |                                               
+      57 +| Use my location | The browser asks permission and fills city 
+         +and pincode from BigDataCloud |                                
+      58 +| Save product (admin) | The role is checked, the image uploade
+         +d and the row saved |                                          
+      59 +| Save limit (admin) | The slot's capacity changes; existing or
+         +ders stay |                                                    
+      60 +| Mark packed (admin) | The status moves one step, only if nobo
+         +dy else has moved it |                                         
+      61 +                                                               
+      62 +## Security                                                    
+      63 +                                                               
+      64 +- Row-level security is on every table. Users cannot change the
+         +ir own role.                                                   
+      65 +- Orders are created and changed only through database function
+         +s, so the rules hold even for direct requests.                 
+      66 +- Every admin page and action checks the role on the server.   
+      67 +- The Gemini key and Supabase service key are used only on the 
+         +server and are not in this repository.                         
+      68 +                                                               
+      69  ## Run locally
+      70  
+      71  Needs Node 20.9 or later and Docker.
+     ...
+      83  ```bash
+      84  npm run lint
+      85  npm run build
+      27 -npm run test:db                                                
+      86 +npm test                     # unit tests                      
+      87 +npm run test:db              # database rules, needs the local 
+         +database                                                       
+      88 +npm run test:e2e             # browser tests; set BASE_URL to t
+         +est a deployed site                                            
+      89  ```
+      90 +                                                               
+      91 +The browser tests read `.env.local`, create their own accounts,
+         + products and orders in that database, and remove them afterwar
+         +ds.                                                            
+      92 +                                                               
+      93 +## Documents                                                   
+      94 +                                                               
+      95 +- Requirements: [PRD (export).md](PRD%20%28export%29.md)       
+      96 +- Design: [docs/design/18-overview.md](docs/design/18-overview.
+         +md)                                                            
+      97 +- Decisions: [decisions.md](decisions.md)                      
+      98 +- Plan: [TODO.md](TODO.md)                                     
+      99 +- Work log: [AUDIT_LOG.md](AUDIT_LOG.md)                       
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The browser bundle holds no keys or passwords. I'll carry on when the browser
+  tests finish.
+
+● Background command "Add the accessibility package and new browser tests, then
+run all browser tests locally" completed (exit code 0)
+
+  Listed 1 directory (ctrl+o to expand)
+
+● All 44 tests passed, including the contrast, label, width and keyboard checks.
+  A tool can't judge layout, so I'll look at the screenshots myself.
+
+  Read 4 files, ran 1 shell command (ctrl+o to expand)
+
+● The layouts hold up on both sizes. One thing to fix: an empty progress bar has
+  a dark grey track, so a slot with no bookings looks full. I'll lighten the
+  track, then deploy and test the live site.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+● The progress bars are fixed and pushed. I'm now running the full set of
+  browser tests against the live site.
+❯ <ide_opened_file>The user opened the file d:\MASAI AI residency\Evaluation    
+  1\TODO.md in the IDE. This may or may not be related to the current           
+  task.</ide_opened_file>                                                       
+
+❯ ok                                                                            
+
+● The live-site tests are still running, so there's nothing for you to do yet.
+  When they finish I'll check the Vercel logs and Git history for secrets, tick
+  TODO.md, and then make the repository public if both are clean.
+
+● Background command "Wait for the deployment, then run all browser tests on the
+live site" completed (exit code 0)
+
+  Read 1 file (ctrl+o to expand)
+
+● 45 browser tests pass on the live site, including a real dish through Gemini.
+  Next I'll confirm no test data is left, and check the logs and Git history for
+  secrets.
+
+  Read 1 file, ran 3 shell commands (ctrl+o to expand)
+
+● No test data or keys remain in Git, the bundle or the logs, and Vercel has no
+  recent entries. I'm updating the records, pushing, and making the repository
+  public as you approved. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Phase 5 is finished: the five extra features are live, and the repository is
+  now public.
+
+  - Live site: https://dailybasket-tau.vercel.app
+  - Repository: https://github.com/sohamsv/dailybasket
+
+  What's new:
+  - Cart: a progress bar towards the Rs 199 minimum.
+  - Admin: a dashboard, and a button on each order to move it to its next
+    status.
+  - Orders: shoppers can cancel before the slot starts, which returns the stock
+    and frees the place.
+  - Shopping list: paste a list on the Recipe page. If several products match a
+    line, it picks the cheapest in stock, so "tea" gives Green Tea.
+  - Checkout: previous addresses can be picked again.
+
+  Checks:
+  - 45 browser tests passed on the live site, including a real dish through
+    Gemini. One was skipped: that Gemini test on the phone screen size.
+  - The contrast, label, width and keyboard checks passed.
+  - I found no keys or passwords in the Git history or the browser bundle.
+    Vercel returned no server log entries for the last hour, so the logs told us
+    little either way.
+  - No test data is left in the database.
+
+  Left for you (only "Submit" and the demo items are unticked in TODO.md):
+  1. Submit the two links above.
+  2. Send the reviewer the account passwords privately. They are the
+     SEED_ADMIN_PASSWORD and SEED_SHOPPER_PASSWORD lines in .env.local.
+  3. Tap Use my location at checkout on your phone, if you haven't yet. It has
+     only been tested with a faked lookup.
+  4. Open the site the day before your demo so the free database isn't paused.
+
+  When you've submitted, ask me to clear the project from your PC. Save those
+  two passwords somewhere else first, because .env.local will be deleted too.
+
+❯ DailyBasket: Grocery delivery with delivery time slots                        
+  Your project brief for Evaluation 1 of the LEAP AI Residency.                 
+  This brief is the bare minimum. Everything below is what we expect at the     
+  least. The more you go beyond it, the better your score: a store that looks   
+  and feels like a real one, features you thought of yourself, and creative     
+  ways of building with AI.                                                     
+  The business                                                                  
+  DailyBasket delivers groceries. Shoppers pick a delivery slot, and each slot  
+  can only take a limited number of orders.                                     
+  Who uses it                                                                   
+  Shopper: fills a basket, picks a delivery slot, buys                          
+  Admin: adds products, sets slot limits, sees orders by slot                   
+  What you build (the minimum)                                                  
+  8 core features (every brief has these):                                      
+  Sign up and log in                                                            
+  Product list that comes from your database                                    
+  Search or filter                                                              
+  Product page                                                                  
+  Cart, saved in the database for each user                                     
+  Checkout with a fake payment (no real money)                                  
+  Order history for the user                                                    
+  Admin page to add and edit products                                           
+  Also required for DailyBasket:                                                
+  Every product shows its unit, for example 1 kg, 500 g or 1 L                  
+  At checkout the user picks a 2-hour delivery slot for today or tomorrow       
+  Each slot takes at most 10 orders. A full slot cannot be picked               
+  Orders below Rs 199 cannot be placed                                          
+  Data to start with                                                            
+  At least 40 products across 6 categories (fruits and vegetables, dairy,       
+  staples, snacks, drinks, household)                                           
+  Each product has: name, category, unit, price, image and stock                
+  Done when                                                                     
+  A cart below Rs 199 cannot check out                                          
+  A user picks a slot, places the order, and the slot is saved with the order   
+  in the database                                                               
+  A full slot cannot be picked (test by setting a slot limit to 1)              
+  The admin adds a new product and it appears on the store                      
+  Once the above is done, work on these                                         
+  Ideas to take DailyBasket further. Do as many as you can, in any order. Your  
+  own ideas count too.                                                          
+  Idea                                                                          
+  Done when                                                                     
+  Roles and private pages                                                       
+  Every user has a role, user or admin, saved in the database. Only an admin    
+  can open the admin pages or do admin actions, even by typing the admin page   
+  address directly. Cart, checkout and order history need a login; a logged-out 
+  visitor is sent to the login page. A user cannot see another user's order,    
+  even by changing the order id in the URL                                      
+  Use my location                                                               
+  A "Use my location" button fills the city and pincode in the address form     
+  from the browser's location                                                   
+  AI recipe to cart                                                             
+  The user types a dish, like "paneer butter masala for 4". AI lists the        
+  ingredients the store sells with quantities, and one button adds them to the  
+  cart. Items the store does not sell are listed separately                     
+  Buy again                                                                     
+  Each past order has a "Buy again" button that adds all its items to the cart. 
+  Items now out of stock are skipped with a clear message                       
+  Substitutes                                                                   
+  When a product is out of stock, its page shows 2 similar in-stock products    
+  from the same category                                                        
+  Coupon codes                                                                  
+  A code like FIRST10 gives 10% off on orders above a set amount. A wrong or    
+  expired code shows a clear message. The discount is saved with the order      
+                                                                                
+  What you submit                                                               
+  Item                                                                          
+  What it is                                                                    
+  Live URL                                                                      
+  Public. No passcode. Must open in a private (incognito) window                
+  GitHub URL                                                                    
+  Public repo, built from an empty folder                                       
+  CLAUDE.md                                                                     
+  The rules and context you gave Claude Code for this project                   
+  PLAN.md                                                                       
+  Your build plan: the steps, in order, written before you started prompting    
+  logs/                                                                         
+  Every Claude Code session, saved with /export. Remove any keys or passwords   
+  before you push                                                               
+  README.md                                                                     
+  Live URL, tech stack, database used, what you added beyond the minimum, and a 
+  test list: 8 to 10 things you checked, each marked Pass or Fail, including    
+  wrong use (for example "Checkout with an empty cart is blocked: Pass")        
+                                                                                
+  Submission closes Fri 18 Dec, 8:00 PM. Anything pushed after that is not      
+  counted.                                                                      
+  Demo day                                                                      
+  Sat 19 Dec, between 2:00 PM and 4:00 PM. Your exact slot time will be shared  
+  before the day. You get 12 minutes on Zoom with a mentor: a 6-minute demo,    
+  then 6 minutes of questions. Both halves count equally.                       
+  Show your store working, how it works behind the screen, and how you built it 
+  with AI. How you run those 6 minutes is up to you.                            
+  Example: explaining Add to cart, behind the hood                              
+  I click Add to cart. The page tells my server: this user wants this product.  
+  The server checks that I am logged in and that the product is in stock. If it 
+  is already in my cart, it adds 1 to the quantity. If not, it adds a new row   
+  to my cart table with my user id, the product's id and quantity 1. The server 
+  replies, and the cart count at the top of the page goes up. Here is the new   
+  row in my database.                                                           
+  Keep these open before your slot                                              
+  Your live URL in a private window                                             
+  A shopper login and an admin login                                            
+  Your database                                                                 
+  Your GitHub repo, with CLAUDE.md, PLAN.md and logs/                           
+  Your hosting dashboard                                                        
+  Zoom screen sharing, tested                                                   
+  Guidelines and rules                                                          
+  Build it yourself. Start from an empty folder with Claude Code. Copied work,  
+  from another project or person, can score 0.                                  
+  Submit on time. Submission closes Fri 18 Dec, 8:00 PM. Anything pushed later  
+  is not counted.                                                               
+  Be on time. Missing your slot, or joining 3 or more minutes late, scores 0.   
+  Deploy it. Your score goes down for anything that does not work on your live  
+  URL, or that you cannot show or explain.                                      
+  Keep secrets out of GitHub. Your score goes down if any key or password is    
+  found in your repo or logs. Know where yours are kept, and why.               
+  Stick to time. The demo stops at 6 minutes sharp. Anything not shown by then  
+  counts as not shown.                                                          
+  Use the live URL, not your laptop. Open it in a private window the night      
+  before and click through everything.                                          
+  Show the whole journey. Walk through the store the way a real shopper and a   
+  real admin would, from start to finish.                                       
+  Show, don't just tell. Back every point with the screen: the row in the       
+  database, the prompt in your logs.                                            
+  Explain what happens behind the clicks. For the important actions, say what   
+  the server does and which table changes.                                      
+  Know your data. Be able to name every table, what it stores and how the       
+  tables connect.                                                               
+  Use plain words. No code needed. If you use a technical word, be ready to say 
+  what it means in your store.                                                  
+  Lead with what makes your store special. Design, ease of use and anything     
+  beyond the brief are what earn the top scores.                                
+  Show how you built it. Your plan, your CLAUDE.md, and prompts from your logs: 
+  ones that worked and ones that did not.                                       
+  Know what you decided. Be clear about what was your choice and what the AI    
+  did.                                                                          
+  Know how you tested it. What you checked, including what happens when a user  
+  does something wrong.                                                         
+  Have your test data ready. Products in the store, a shopper login and an      
+  admin login, so you do not waste time typing.                                 
+  Make it easy to watch. Close extra tabs, turn off notifications, and zoom in  
+  so the mentor can read your screen.                                           
+  Stay calm if something breaks. Say what should have happened and why. That    
+  shows understanding too.                                                      
+  Practise to time. Rehearse with a timer at least once.                        
+  This list is not complete. Think about what would make your demo clear,       
+  convincing and memorable, and plan it yourself.                               
+  does the code satisfy this brief                                              
+
+● I'll check the brief against what's actually in the repository rather than
+  from memory.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● The app does what the brief asks, but the submission isn't ready: CLAUDE.md,
+  PLAN.md and logs/ are missing, and the README is incomplete. Submission closes
+  Fri 18 Dec, 8:00 PM.
+
+  The store: all covered
+
+  ┌────────────────────────────────────┬────────────────────────────────────┐
+  │           Brief asks for           │               Status               │
+  ├────────────────────────────────────┼────────────────────────────────────┤
+  │ 8 core features                    │ Done                               │
+  ├────────────────────────────────────┼────────────────────────────────────┤
+  │ Units, today/tomorrow 2-hour       │ Done                               │
+  │ slots, 10 per slot, Rs 199 minimum │                                    │
+  ├────────────────────────────────────┼────────────────────────────────────┤
+  │ 40+ products in 6 categories       │ 42 products                        │
+  ├────────────────────────────────────┼────────────────────────────────────┤
+  │ All 4 "Done when" checks           │ Pass in the live tests             │
+  ├────────────────────────────────────┼────────────────────────────────────┤
+  │ All 6 ideas (roles, location,      │ Done; location not yet tried on a  │
+  │ recipe, buy again, substitutes,    │ real phone                         │
+  │ coupons)                           │                                    │
+  ├────────────────────────────────────┼────────────────────────────────────┤
+  │                                    │ Cancel order, order status, admin  │
+  │ Extras beyond the brief            │ dashboard, shopping list, saved    │
+  │                                    │ addresses                          │
+  ├────────────────────────────────────┼────────────────────────────────────┤
+  │ Public live URL and public repo    │ Done                               │
+  └────────────────────────────────────┴────────────────────────────────────┘
+
+  The submission: gaps
+
+  ┌───────────┬──────────────────────────────────────────────────────────────┐
+  │   Item    │                            Status                            │
+  ├───────────┼──────────────────────────────────────────────────────────────┤
+  │ CLAUDE.md │ Missing. AGENTS.md only has Next.js's own notes, not your    │
+  │           │ rules.                                                       │
+  ├───────────┼──────────────────────────────────────────────────────────────┤
+  │           │ Missing. TODO.md is close, but I wrote it after your first   │
+  │ PLAN.md   │ prompt. The brief says the plan is written before prompting, │
+  │           │  so don't present it as that.                                │
+  ├───────────┼──────────────────────────────────────────────────────────────┤
+  │ logs/     │ Missing.                                                     │
+  ├───────────┼──────────────────────────────────────────────────────────────┤
+  │           │ Has the live URL, tech stack and database. Lacks "what you   │
+  │ README    │ added beyond the minimum" and the 8–10 item Pass/Fail test   │
+  │           │ list.                                                        │
+  └───────────┴──────────────────────────────────────────────────────────────┘
+
+  Before you export the logs: your Gemini key is in the saved session, because
+  it was pasted into the chat. It isn't in GitHub now, but an unedited /export
+  would put it in your public repo. It has to be removed from the log file
+  first, and replacing the key afterwards is the safest choice. Also check that
+  the export starts with your first message, since this long session has been
+  condensed along the way.
+
+  Where you could lose marks
+  - Looks: the product pictures are coloured circles with a letter. The brief
+    rewards a store that looks real, so real photos would make the biggest
+    difference.
+  - Recipe servings: the AI is told to plan for about four people, so "for 8"
+    may be ignored. This is a small fix.
+  - Demo data: there are no orders in the store now. Place a few before your
+    demo so order history and the admin pages have something to show.
+
+  I suggest I write CLAUDE.md from the rules you actually gave me, PLAN.md with
+  an honest note on when it was written, and the two README sections. I'd also
+  prepare the logs with the key removed, then fix the recipe servings and
+  improve the pictures.
+
+  Do you want me to do all of that, and then commit and push it to your public
+  GitHub repository?
+
+❯ <ide_opened_file>The user opened the file d:\MASAI AI residency\Evaluation    
+  1\.env.local in the IDE. This may or may not be related to the current        
+  task.</ide_opened_file>                                                       
+
+❯ do all of that and push 100% as the brief requires                            
+
+● I'll start with the product pictures, using freely licensed photos from
+  Wikimedia Commons with a credit for each. Then the recipe servings, the
+  documents, and the logs last so they include this work.
+
+  Read 4 files, ran 3 shell commands (ctrl+o to expand)
+
+● Most searches gave good photos. A few didn't (milk showed milk-glass china,
+  toor dal showed fields), so I'll search those again.
+
+  Read 2 files, ran 2 shell commands (ctrl+o to expand)
+
+● The third search filled the gaps. Now I'll crop the chosen photos, record each
+  one's credit, and update the seed script so a fresh setup uses them too.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+● The photos look like a real store. Next: the footer credit link, the seed
+  script, swapping the pictures on the live store, and the recipe servings fix.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Servings now scale correctly (200 g rice for 2 people, 1.2 kg for 12). Next
+  I'll pull the approved plan for each phase from the session file into PLAN.md
+  before each build. · summary
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+● While the live tests run, I'll write the script that turns the session file
+  into readable logs with keys, passwords and personal emails removed. It gets
+  run last, so the logs include this work.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Your pasted key is removed wherever it appeared, and the automatic leak check
+  finds nothing. I'll regenerate the logs after the live tests finish, so
+  they're complete.
+
+● Background shell command didn't finish before the previous session ended
+
+❯ <ide_opened_file>The user opened the file d:\MASAI AI residency\Evaluation    
+  1\TODO.md in the IDE. This may or may not be related to the current           
+  task.</ide_opened_file>                                                       
+
+❯ continue                                                                      
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The live test run was cut off when the last session ended, and it left one
+  test product in the store. I'll remove it and run the tests again.
+
+  Read 1 file, ran 3 shell commands (ctrl+o to expand)
+
+● The live tests are running again, after I removed the leftover product. It
+  takes about 12 minutes. When they pass, I'll regenerate the logs and push
+  them.
+
+● Background command "Run all browser tests on the live site again" completed
+(exit code 0)
+  ⎿  1 skill available
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● 47 tests pass on the live site, including the new empty-cart one, so the
+  README's test list holds. Now I'll check the store is clean, generate the logs
+  and push.
+  Ran 1 shell command (ctrl+o to expand)
+
+● Everything is pushed and the public files open without a login. All 47 live
+  tests passed (one Gemini test is skipped on the phone size), and no test data
+  is left.
+
+  - Live site: https://dailybasket-tau.vercel.app
+  - Repository: https://github.com/sohamsv/dailybasket
+
+  Added for the brief
+  - CLAUDE.md, PLAN.md and logs/
+  - In the README: what you added beyond the minimum, and a 10-point test list,
+    all Pass
+  - Real photos for all 42 products, with credits
+  - Recipes now follow the number of people ("for 8")
+
+  Where it differs from the brief's wording
+  - Plan: TODO.md was written by me in answer to your first prompt, so it wasn't
+    written before you started prompting. PLAN.md says so openly, and shows the
+    plans you approved before each phase.
+  - Rules file: CLAUDE.md collects your rules, but was written near the end. It
+    says that too.
+  - Logs: I made them with a script, not /export, so nothing from earlier in the
+    session is missing. Your key, passwords and email addresses are removed. If
+    the mentor insists on /export, run it, but let me clean the file before
+    it's pushed.
+
+  Before you submit (closes Fri 18 Dec, 8:00 PM)
+  1. Skim logs/prompts.md. It's public, and includes the brief you pasted.
+  2. Replace your Gemini key, since it was pasted into the chat. Update it in
+     Vercel and .env.local, then redeploy.
+  3. Try Use my location on your phone.
+  4. Check the photos on the live site. The toor dal one actually shows yellow
+     split peas, which look similar; you can swap any photo from the admin page.
+  5. Submit the two links.
+
+  For the demo, place two or three orders that morning so order history and the
+  admin pages have something to show.
+
+❯ /export, also want this                                                       
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I can't run /export myself, because it's a command only you can type. The
+  claude command line is installed on your PC, so:
+
+  1. In VS Code, open a new terminal (Terminal → New Terminal) in the project
+     folder.
+  2. Run claude --resume b44983bc-94e0-4f62-81c1-49b4b495d119
+  3. When the session opens, type /export logs/export.txt
+  4. Type /exit, then come back here and say done.
+
+  Don't commit or push that file yourself. It will very likely contain your
+  Gemini key and email addresses, and the repository is public.
+
+  When you say done, I'll remove the keys, passwords and email addresses, run
+  the leak check, add it next to the other logs and push it.
+
+  The export may only go back to the last time the conversation was condensed.
+  That's fine, because the logs already in the repository cover the whole
+  session from your first message. I'll check where it starts and say so in the
+  logs README.

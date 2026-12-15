@@ -112,3 +112,4 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 104 | 2026-12-15 | Removed test data | Live store | A live test run was cut off when the session ended and left one test product; deleted it. |
 | 105 | 2026-12-15 | Checked | Live site | 47 browser tests pass, including the empty-cart check; one is skipped on the phone size. No test data remains. |
 | 106 | 2026-12-15 | Added files | logs/ | Session logs made from the session record; keys, passwords, tokens and personal email addresses removed. |
+| 107 | 2026-12-15 | Added file | logs/export.txt | Your /export of the session, with one email address removed; it covers Phase 5 and the submission work. |
