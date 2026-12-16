@@ -99,6 +99,19 @@ Source: [PRD (export).md](PRD%20%28export%29.md).
 - [x] Write the README (setup, test accounts, tables, important clicks)
 - [ ] Submit
 
+## Phase 6: More features (own ideas)
+
+- [ ] Sort and filters on the product list
+- [ ] Wishlist (hearts) and a Saved page
+- [ ] Reviews and ratings, after a delivered order
+- [ ] Order timeline with times, and a printable invoice
+- [ ] "Your usual items" on the home page
+- [ ] Admin sales chart and top products
+- [ ] Admin low-stock list with restock
+- [ ] Dark mode
+- [ ] Browser tests on phone and laptop, including contrast in both modes
+- [ ] README, design documents and logs updated
+
 ## Demo preparation
 
 - [ ] Open the live site the day before the demo so the free database is not paused

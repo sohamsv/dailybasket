@@ -22,7 +22,7 @@ test("home, categories, load more, search and the no-result message", async ({ p
   await search.fill("bread");
   await search.press("Enter");
   await expect(page).toHaveURL(/q=bread/);
-  await expect(page.getByRole("link", { name: "Brown Bread" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Brown Bread", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Brown Bread is out of stock" })).toBeDisabled();
 
   await search.fill("dragon");

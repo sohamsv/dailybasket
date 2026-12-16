@@ -211,3 +211,13 @@ for each row execute function public.check_cart_stock();
 ## 6. Seed data
 
 6 categories, at least 40 products (one with stock 0), one admin, one shopper, and coupon `FIRST10` (10%, minimum 499, expiry 2027-03-31, a proposed date).
+
+## 7. Phase 6 tables
+
+All have row-level security. SQL: [20261216000001_extras.sql](../../supabase/migrations/20261216000001_extras.sql).
+
+| Table | Columns | Access |
+| --- | --- | --- |
+| `wishlist_items` | user_id, product_id (together the key), created_at | Own rows: read, add, remove |
+| `reviews` | id, user_id, product_id, rating 1 to 5, body up to 300, created_at; one per user and product | No direct access; only the functions in [api_spec](api_spec.md) |
+| `order_events` | id, order_id, status, at | Read: the order's owner or an admin. Written only by a trigger on `orders` when an order is placed or its status changes. Orders that existed before got a "placed" row from their creation time |

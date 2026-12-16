@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { logOut } from "@/actions/auth";
 import { MobileMenu } from "@/components/store/mobile-menu";
 import { SearchBox, SearchForm } from "@/components/store/search-box";
+import { ThemeToggle } from "@/components/store/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { getSession } from "@/lib/auth";
 import { getCart } from "@/lib/catalogue";
@@ -19,7 +20,7 @@ export async function Header() {
   const links = [
     { href: "/", label: "Home" },
     { href: "/products", label: "Products" },
-    ...(user ? [{ href: "/recipe", label: "Recipe" }, { href: "/orders", label: "Orders" }] : []),
+    ...(user ? [{ href: "/recipe", label: "Recipe" }, { href: "/wishlist", label: "Saved" }, { href: "/orders", label: "Orders" }] : []),
     ...(user?.isAdmin ? [{ href: "/admin", label: "Admin" }] : []),
   ];
   const logOutButton = (
@@ -48,6 +49,7 @@ export async function Header() {
             <Link href={link.href}>{link.label}</Link>
           </Button>
         ))}
+        <ThemeToggle />
         {user ? (
           <>
             {cartCount}
@@ -59,6 +61,7 @@ export async function Header() {
         )}
       </nav>
       <div className="ml-auto flex items-center gap-2 md:hidden">
+        <ThemeToggle />
         {cartCount}
         {/* A new key when someone logs in or out, so the menu starts closed. */}
         <MobileMenu key={user?.id ?? "visitor"} links={links}>{user ? logOutButton : visitorLinks}</MobileMenu>

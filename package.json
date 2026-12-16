@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx --env-file-if-exists=.env.local supabase/seed.ts",
-    "test": "tsx --test tests/safe-next.test.ts tests/recipe.test.ts tests/list.test.ts",
+    "test": "tsx --test tests/safe-next.test.ts tests/recipe.test.ts tests/list.test.ts tests/filters.test.ts",
     "test:db": "tsx --test tests/db.test.ts",
     "test:e2e": "playwright test"
   },

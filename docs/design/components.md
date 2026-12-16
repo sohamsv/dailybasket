@@ -63,3 +63,10 @@ UI components drawn from the wireframes (documents [04](04-wireframes-store.md) 
 - Server components by default; client components only where there is interaction.
 - Components receive data as props and call server actions; they never decide permissions.
 - Every component that loads or saves has the states in [08-ui-states.md](08-ui-states.md).
+
+## 6. Phase 6 components
+
+- `store/`: `wishlist-button` (heart, with a login link for visitors), `rating-stars`, `sort-bar` (a plain form that fills the address), `review-form`, `theme-toggle` (and the head script that avoids a flash).
+- `checkout/`: `print-button` for the invoice.
+- `admin/`: `sales-chart` (CSS bars with a hidden table for screen readers), `restock-form`.
+- Pure helpers: `lib/filters.ts` reads and writes the sort and filter address, tested in `tests/filters.test.ts`.

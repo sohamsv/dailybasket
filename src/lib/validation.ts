@@ -44,3 +44,14 @@ export const checkoutSchema = z.object({
   total: z.string().transform(Number).pipe(z.number().min(0)),
   coupon: z.string().trim().max(40).default(""),
 });
+
+export const reviewSchema = z.object({
+  product: z.string().transform(Number).pipe(z.number().int().positive()),
+  rating: z.string().transform(Number).pipe(z.number().int().min(1).max(5)),
+  body: z.string().trim().max(300).default(""),
+});
+
+export const restockSchema = z.object({
+  id: z.string().transform(Number).pipe(z.number().int().positive()),
+  stock: z.string().trim().min(1).transform(Number).pipe(z.number().int().min(0).max(1_000_000)),
+});

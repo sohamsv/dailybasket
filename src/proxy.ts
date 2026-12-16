@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PRIVATE = ["/cart", "/checkout", "/orders", "/recipe", "/admin"];
+const PRIVATE = ["/cart", "/checkout", "/orders", "/recipe", "/wishlist", "/admin"];
 
 /** Refreshes the session and sends visitors away from private pages. Pages and actions check again. */
 export async function proxy(request: NextRequest) {

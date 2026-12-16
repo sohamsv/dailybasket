@@ -217,3 +217,12 @@ For logged-in shoppers with items in the cart, on home, products and product pag
 Below minimum: ▓▓▓▓▓▓░░░░  Add Rs 71 more to check out.     [ View cart ]
 Reached:       ▓▓▓▓▓▓▓▓▓▓  Rs 245 · You can check out.      [ View cart ]
 ```
+
+## Phase 6 additions
+
+- **Product list:** a sort and filter bar above the grid (Sort by, Min price, Max price, In stock only, Apply, Reset), above the product count.
+- **Cards:** a round heart at the top right of the photo (Save for later) and stars with the review count under the unit, only when a product has reviews.
+- **Product page:** heart beside Add to cart, stars, then a Reviews section: the latest reviews, and the form for shoppers whose order with the product has been delivered; other signed-in shoppers see one line saying when they can review.
+- **Home:** "Your usual items" above the categories for shoppers who have ordered.
+- **Header:** a Saved link and a light/dark button.
+- **Order page:** the time beside each status step, and an Invoice button.

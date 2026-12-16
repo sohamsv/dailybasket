@@ -121,3 +121,25 @@ Actions return `{ ok: true, data }` or `{ ok: false, code, details }`. Unknown e
 | --- | --- | --- | --- |
 | Gemini | Server | Dish, active product ids, names and units | Structured ingredients, see [16](16-recipe-to-cart.md) |
 | BigDataCloud | Browser | Latitude and longitude | City and pincode |
+
+## 7. Phase 6 additions
+
+**Server actions**
+
+| Action | Who | Does |
+| --- | --- | --- |
+| `toggleWishlist(productId)` | Logged in | Saves or removes a product; own rows only (row-level security) |
+| `submitReview` | Logged in | Calls `submit_review`; the database checks a delivered order |
+| `restockProduct` | Admin | Sets a product's stock from the dashboard; `requireAdmin` first |
+
+**Database functions** (migration `20261216000001_extras.sql`)
+
+| Function | Open to | Does |
+| --- | --- | --- |
+| `can_review(product)` | Logged in | True if the caller has a delivered order containing the product |
+| `submit_review(product, rating, body)` | Logged in | Adds or replaces the caller's review; rating 1 to 5, note up to 300 characters; errors `CANNOT_REVIEW`, `REVIEW_INVALID` |
+| `get_reviews(product)` | Everyone | Latest 20 reviews with a first name only, no ids or emails |
+| `get_ratings(ids)` | Everyone | Average and count per product |
+| `admin_sales(days)` | Admin | Orders and sales per day, and the top 5 products by units; cancelled orders left out |
+
+**Page reads:** `/products` also reads `sort` (`name`, `price-asc`, `price-desc`), `stock=1`, `min` and `max`; unknown values are ignored. `/wishlist`, `/orders/[id]/invoice` and the home page's usual items read only the caller's own rows. The order page also reads `order_events` for the time of each step.

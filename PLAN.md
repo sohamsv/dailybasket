@@ -14,6 +14,7 @@
 | 5 | Progress bar, order status, cancel, shopping list, saved addresses, testing, README | F19–F23 | All tests pass on the live site |
 | 6 | Submission: product photos, this file, CLAUDE.md, logs, test list | | Everything the brief asks for is in the repository |
 | 7 | New look (quick delivery colours and layout), chosen from five mockups | | Contrast checks and all tests pass on the live site |
+| 8 | More features: sort and filters, saved items, reviews, order timeline and invoice, usual items, admin sales and low stock, dark mode | Own ideas | Tests pass on the live site, in both colour modes |
 
 ## Appendix: the approved plans
 

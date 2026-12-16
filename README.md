@@ -56,6 +56,13 @@ The minimum is the eight core features with units, 2-hour slots, 10 orders per s
 - Saved addresses at checkout
 - A progress bar to the minimum order, and places left on every slot
 - Real product photos, [credited](docs/image-credits.md)
+- Sort and filter products by price, and show in-stock items only
+- Saved items (hearts) with their own page
+- Reviews and star ratings, only from shoppers whose order has been delivered
+- An order timeline with the time of each step, and a printable invoice
+- "Your usual items" on the home page for returning shoppers
+- Admin sales chart for the last 7 days, top products, and a low-stock list with one-click restock
+- Dark mode, remembered in the browser, with contrast checked in both modes
 
 **Behind the screen**
 

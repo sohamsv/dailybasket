@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import { ProductGrid, ProductGridSkeleton } from "@/components/store/product-grid";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getCart, getCategories, popularProducts } from "@/lib/catalogue";
+import { getSession } from "@/lib/auth";
+import { getCart, getCategories, popularProducts, usualProducts } from "@/lib/catalogue";
 
 // Category photos kept with the app (public/home), credited in docs/image-credits.md.
 const PHOTOS = new Set(["fruits-veg", "dairy", "staples", "snacks", "beverages", "household"]);
@@ -26,6 +27,9 @@ export default function Home() {
           <Image src="/home/hero-juice.jpg" alt="" width={420} height={420} loading="eager" className={`size-40 ${ROUND}`} />
         </div>
       </section>
+      <Suspense>
+        <Usual />
+      </Suspense>
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-extrabold">Shop by category</h2>
         <Suspense fallback={<Skeleton className="h-28" />}>
@@ -77,4 +81,18 @@ async function Popular() {
   const [products, cart] = await Promise.all([popularProducts(), getCart()]);
   if (!products.length) return <p>No products yet.</p>;
   return <ProductGrid products={products} cart={cart} />;
+}
+
+/** Only for signed-in shoppers who have ordered before. */
+async function Usual() {
+  const { user } = await getSession();
+  if (!user) return null;
+  const [products, cart] = await Promise.all([usualProducts(user.id), getCart()]);
+  if (!products.length) return null;
+  return (
+    <section aria-label="Your usual items" className="flex flex-col gap-3">
+      <h2 className="text-xl font-extrabold">Your usual items</h2>
+      <ProductGrid products={products} cart={cart} />
+    </section>
+  );
 }

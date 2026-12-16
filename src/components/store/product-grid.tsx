@@ -1,26 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AddToCartButton } from "@/components/store/add-to-cart-button";
+import { RatingStars } from "@/components/store/rating-stars";
 import { StockBadge } from "@/components/store/stock-badge";
+import { WishlistButton } from "@/components/store/wishlist-button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { Product } from "@/lib/catalogue";
+import { getRatings, getWishlist, type Product } from "@/lib/catalogue";
 import { imageUrl } from "@/lib/images";
 
 const GRID = "grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4";
 
-export function ProductGrid({ products, cart }: { products: Product[]; cart: Map<number, number> | null }) {
+export async function ProductGrid({ products, cart }: { products: Product[]; cart: Map<number, number> | null }) {
+  const [wishlist, ratings] = await Promise.all([getWishlist(), getRatings(products.map((p) => p.id))]);
   return (
     <ul className={GRID}>
       {products.map((product) => (
         <li key={product.id}>
           <Card className="h-full rounded-2xl py-3 shadow-none ring-border transition-shadow hover:shadow-md">
             <CardContent className="flex h-full flex-col items-start gap-1 px-3">
-              <Link href={`/products/${product.id}`} className="w-full">
-                <ProductImage product={product} sizes="(min-width: 1024px) 270px, 45vw" />
-                <span className="mt-2 block leading-snug font-semibold">{product.name}</span>
-              </Link>
+              <div className="relative w-full">
+                <Link href={`/products/${product.id}`} className="block w-full">
+                  <ProductImage product={product} sizes="(min-width: 1024px) 270px, 45vw" />
+                  <span className="mt-2 block leading-snug font-semibold">{product.name}</span>
+                </Link>
+                <WishlistButton productId={product.id} name={product.name} saved={wishlist && wishlist.has(product.id)} className="absolute top-1.5 right-1.5" />
+              </div>
               <span className="text-sm text-muted-foreground">{product.unit}</span>
+              <RatingStars rating={ratings.get(product.id)} />
               {/* Cards only mention stock when it matters; the product page always shows it. */}
               {product.stock <= 5 && <StockBadge stock={product.stock} />}
               <div className="mt-auto flex w-full flex-col gap-2 pt-2">

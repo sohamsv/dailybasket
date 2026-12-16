@@ -3,6 +3,9 @@
 @import "shadcn/tailwind.css";
 @import "./design-tokens.css";
 
+/* Dark mode follows the .dark class set by the toggle (and the device setting before a choice is made). */
+@custom-variant dark (&:is(.dark *));
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -14,5 +17,14 @@
   h2,
   h3 {
     @apply font-heading;
+  }
+}
+
+/* The invoice prints on its own: no header, footer or toasts. */
+@media print {
+  header,
+  footer,
+  [data-sonner-toaster] {
+    display: none !important;
   }
 }

@@ -26,6 +26,33 @@
   --radius: 0.75rem;
 }
 
+/* Dark mode: the same names with night values. Contrast is checked in design_tokens.md. */
+.dark {
+  color-scheme: dark;
+  --background: #0e130f;
+  --foreground: #eef3ec;
+  --card: #161d17;
+  --card-foreground: #eef3ec;
+  --popover: #161d17;
+  --popover-foreground: #eef3ec;
+  --primary: #4bd27a;
+  --primary-hover: #6be08f;
+  --primary-foreground: #06200f;
+  --secondary: #17301f;
+  --secondary-foreground: #a9efc3;
+  --muted: #1b231c;
+  --muted-foreground: #a3b0a6;
+  --accent: #ffd21f;
+  --accent-foreground: #14210f;
+  --destructive: #ff8f86;
+  --destructive-foreground: #3a0804;
+  --warning: #3a2c08;
+  --warning-foreground: #ffd98a;
+  --border: #2a362c;
+  --input: #7f8c82;
+  --ring: #4bd27a;
+}
+
 /* Tailwind v4: exposes the tokens as utilities such as bg-primary.
    --font-jakarta and --font-inter are set by next/font in the root layout. */
 @theme inline {

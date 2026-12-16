@@ -55,6 +55,11 @@ async function Order({ params, searchParams }: PageProps<"/orders/[id]">) {
     order_items: { name: string; unit: string; price: number; quantity: number }[];
   };
   const row = "flex justify-between gap-3";
+  const events = await db.from("order_events").select("status, at").eq("order_id", id).order("at");
+  if (events.error) throw new Error(events.error.message);
+  // The first time each status was reached.
+  const reached = new Map<string, string>();
+  for (const event of events.data) if (!reached.has(event.status)) reached.set(event.status, event.at);
 
   return (
     <>
@@ -68,12 +73,16 @@ async function Order({ params, searchParams }: PageProps<"/orders/[id]">) {
         <p className="text-muted-foreground">Placed {placedAt(order.created_at)}</p>
       </div>
       {order.status === "cancelled" ? (
-        <Badge variant="destructive">{STATUS_LABELS.cancelled}</Badge>
+        <p className="flex items-center gap-2">
+          <Badge variant="destructive">{STATUS_LABELS.cancelled}</Badge>
+          {reached.has("cancelled") && <span className="text-sm text-muted-foreground">{placedAt(reached.get("cancelled")!)}</span>}
+        </p>
       ) : (
         <ol aria-label="Order status" className="flex flex-col gap-1">
           {STEPS.map((step) => (
             <li key={step} aria-current={step === order.status ? "step" : undefined} className={step === order.status ? "font-bold text-primary" : "text-muted-foreground"}>
               {step === order.status ? "●" : "○"} {STATUS_LABELS[step]}
+              {reached.has(step) && <span className="font-normal text-muted-foreground"> · {placedAt(reached.get(step)!)}</span>}
             </li>
           ))}
         </ol>
@@ -117,6 +126,9 @@ async function Order({ params, searchParams }: PageProps<"/orders/[id]">) {
           <Link href="/products">Continue shopping</Link>
         </Button>
         <BuyAgainButton orderId={Number(id)} number={order.number} />
+        <Button asChild variant="outline">
+          <Link href={`/orders/${id}/invoice`}>Invoice</Link>
+        </Button>
         {order.status === "placed" && !slotStarted(order.slot.date, order.slot.start_time) && <CancelOrderButton orderId={Number(id)} number={order.number} />}
       </div>
     </>

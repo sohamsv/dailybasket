@@ -88,3 +88,12 @@ Hiding a link is never the protection. Each rule is checked in three places:
 - A shopper opening another user's order ID sees "not found".
 - A shopper calling an admin action directly is refused.
 - `next` pointing to another website is ignored.
+
+## Phase 6 pages
+
+| Page | Path | Access | Visitor | Shopper | Admin |
+| --- | --- | --- | --- | --- | --- |
+| Saved items | `/wishlist` | Logged in | Go to login | View | View |
+| Invoice | `/orders/[id]/invoice` | Owner | Go to login | Own order, else not found | Own order, else not found |
+
+`/products` also accepts `sort`, `stock`, `min` and `max`. The admin dashboard `/admin` gains the sales chart, top products and a low-stock list with restock.

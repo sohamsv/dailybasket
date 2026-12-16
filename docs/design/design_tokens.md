@@ -94,3 +94,33 @@ Money is written as `Rs 199`, matching the PRD.
 The variables are in [design-tokens.css](design-tokens.css), to be imported from `globals.css` in Phase 1.
 
 shadcn/ui uses `accent` for hover backgrounds in menus and ghost buttons. In Phase 1, point those components to `muted` so that yellow stays a highlight.
+
+## 7. Dark mode (Phase 6)
+
+The same variable names with night values, in `.dark` in [design-tokens.css](design-tokens.css). The header toggle adds or removes the `dark` class on `<html>` and keeps the choice in this browser (`localStorage` key `theme`). Before a choice is made the device setting decides. A small script in the page head sets the class before the first paint, so there is no flash. Tailwind's `dark:` utilities follow the same class (`@custom-variant dark` in `globals.css`).
+
+| Name | Value | Use |
+| --- | --- | --- |
+| background / foreground | #0e130f / #eef3ec | Page and text |
+| card | #161d17 | Cards, header, footer |
+| primary / primary-foreground | #4bd27a / #06200f | Buttons and links |
+| secondary / secondary-foreground | #17301f / #a9efc3 | Chips and hover |
+| muted / muted-foreground | #1b231c / #a3b0a6 | Quiet areas and text |
+| destructive | #ff8f86 | Errors |
+| warning / warning-foreground | #3a2c08 / #ffd98a | Notices and stars |
+| border / input | #2a362c / #7f8c82 | Lines and field borders |
+
+The yellow banner stays yellow with dark text in both modes.
+
+| Pair | Ratio | Needed |
+| --- | --- | --- |
+| Text on page / on card | 16.7 / 15.3 | 4.5 |
+| Primary on page / on card | 9.7 / 8.8 | 4.5 |
+| Primary-foreground on primary | 8.8 | 4.5 |
+| Secondary-foreground on secondary | 10.7 | 4.5 |
+| Muted text on page / card / muted | 8.3 / 7.6 / 7.1 | 4.5 |
+| Error text on card | 7.8 | 4.5 |
+| Warning-foreground on warning | 10.1 | 4.5 |
+| Field border on page / card | 5.3 / 4.9 | 3 |
+
+The browser tests also run the contrast check on every new page in both modes.
