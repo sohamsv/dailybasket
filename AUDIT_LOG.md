@@ -133,3 +133,9 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 125 | 2026-12-16 | Created tests | tests/filters.test.ts, tests/e2e/more.spec.ts | 4 unit tests (13 in all with the old ones) and 7 browser tests on phone and laptop. They cover sort and filters, saved items, reviews, order times and invoice, usual items, admin sales and restock, and light and dark contrast on 10 pages. |
 | 126 | 2026-12-16 | Checked | Local build and tests | Lint and build pass, 13 unit tests pass, and the 14 new browser tests pass (four failed first because of two mistakes in my tests, fixed). The full old suite runs once on the live site. |
 | 127 | 2026-12-16 | Updated documents | decisions.md (D53 to D58), TODO.md, README.md, PLAN.md, docs/design (tokens, API, data model, sitemap, components, store wireframes) | Phase 6 recorded; boxes in TODO.md stay unticked until the live run passes. |
+| 128 | 2026-12-16 | Pushed | GitHub and Vercel | Phase 6 is live (commit 2f8f37b). |
+| 129 | 2026-12-16 | Checked | Live site, full suite | 61 browser tests pass and 1 is skipped (the real-Gemini test, which runs on the phone size only). This includes the 14 new tests and the contrast, label and width checks on every new page in light and dark. |
+| 130 | 2026-12-16 | Checked | Live database after the tests | No test accounts, products, orders, reviews or saved items were left. Only your order #149 and the admin's cart remain. |
+| 131 | 2026-12-16 | Looked at | Screenshots of the live site | Dark and light home and products on phone and laptop, and the admin dashboard. Hearts, stars, chart and low-stock list display correctly. |
+| 132 | 2026-12-16 | Ticked | TODO.md, Phase 6 | All ten boxes, after the live run passed. |
+| 133 | 2026-12-16 | Updated files | logs/ | Session logs regenerated to include Phase 6; your /export file is kept. |

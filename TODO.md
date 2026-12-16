@@ -101,16 +101,16 @@ Source: [PRD (export).md](PRD%20%28export%29.md).
 
 ## Phase 6: More features (own ideas)
 
-- [ ] Sort and filters on the product list
-- [ ] Wishlist (hearts) and a Saved page
-- [ ] Reviews and ratings, after a delivered order
-- [ ] Order timeline with times, and a printable invoice
-- [ ] "Your usual items" on the home page
-- [ ] Admin sales chart and top products
-- [ ] Admin low-stock list with restock
-- [ ] Dark mode
-- [ ] Browser tests on phone and laptop, including contrast in both modes
-- [ ] README, design documents and logs updated
+- [x] Sort and filters on the product list
+- [x] Wishlist (hearts) and a Saved page
+- [x] Reviews and ratings, after a delivered order
+- [x] Order timeline with times, and a printable invoice
+- [x] "Your usual items" on the home page
+- [x] Admin sales chart and top products
+- [x] Admin low-stock list with restock
+- [x] Dark mode
+- [x] Browser tests on phone and laptop, including contrast in both modes
+- [x] README, design documents and logs updated
 
 ## Demo preparation
 
