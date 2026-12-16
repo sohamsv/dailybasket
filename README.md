@@ -28,11 +28,11 @@ Passwords are not kept in this repository and are shared separately. You can als
 
 | Shopper | Admin |
 | --- | --- |
-| Browse, search and filter products | Dashboard with today's orders, sales and slots |
+| Browse, search, sort and filter products; save favourites; read and write reviews | Dashboard with today's orders, sales, a 7-day chart and top products |
 | Cart with a progress bar to the Rs 199 minimum | Add and edit products with images |
 | Checkout with a delivery slot, saved addresses, location and coupon FIRST10 | Set the order limit of each slot |
-| Order history, buy again and cancel | View orders by slot and move their status on |
-| Add a dish's ingredients, or a pasted shopping list, to the cart | |
+| Order history with a timeline and invoice, buy again and cancel | View orders by slot and move their status on |
+| Add a dish's ingredients, or a pasted shopping list, to the cart; dark mode | Restock low items from the dashboard |
 
 ## What I added beyond the minimum
 
@@ -103,6 +103,9 @@ Run against the live site by the browser tests in [tests/e2e/](tests/e2e/).
 | order_items | What was bought, at the price paid |
 | coupons | Discount codes and their rules |
 | ai_requests | Counts recipe requests to enforce the daily limit |
+| wishlist_items | Products a shopper has saved with the heart |
+| reviews | Star ratings and notes, written only through a function that checks a delivered order |
+| order_events | The time each order reached each status, written by a trigger |
 
 Columns and constraints are in [data_model.md](docs/design/data_model.md).
 
@@ -121,7 +124,10 @@ Columns and constraints are in [data_model.md](docs/design/data_model.md).
 | Use my location | The browser asks permission and fills city and pincode from BigDataCloud |
 | Save product (admin) | The role is checked, the image uploaded and the row saved |
 | Save limit (admin) | The slot's capacity changes; existing orders stay |
-| Mark packed (admin) | The status moves one step, only if nobody else has moved it |
+| Mark packed (admin) | The status moves one step, only if nobody else has moved it; the time is recorded for the shopper's timeline |
+| Heart a product | The product is saved to your list; only you can read it |
+| Post review | Allowed only if an order with the product was delivered; sending again replaces your review |
+| Restock (admin) | The role is checked and the product's stock is set |
 
 ## Security
 

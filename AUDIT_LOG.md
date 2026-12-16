@@ -139,3 +139,4 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 131 | 2026-12-16 | Looked at | Screenshots of the live site | Dark and light home and products on phone and laptop, and the admin dashboard. Hearts, stars, chart and low-stock list display correctly. |
 | 132 | 2026-12-16 | Ticked | TODO.md, Phase 6 | All ten boxes, after the live run passed. |
 | 133 | 2026-12-16 | Updated files | logs/ | Session logs regenerated to include Phase 6; your /export file is kept. |
+| 134 | 2026-12-16 | Edited file | README.md | Tables, "What it does" and "Important clicks" now include the Phase 6 tables and features, which had been left out. |
