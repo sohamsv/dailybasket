@@ -78,3 +78,5 @@ Store pages read current data; a product save refreshes the affected pages, so c
 | Tests | Playwright, in `tests/` |
 
 Version 1 uses one Supabase project for development and the live site, so tests must use their own accounts.
+
+**Hosting region:** the Vercel functions run in Mumbai (bom1), the same region as the Supabase database, set in the Vercel project settings (see decision D61).
