@@ -142,3 +142,5 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 134 | 2026-12-16 | Edited file | README.md | Tables, "What it does" and "Important clicks" now include the Phase 6 tables and features, which had been left out. |
 | 135 | 2026-12-18 | Edited file | src/components/checkout/checkout-form.tsx | The reason Pay is greyed out is now a highlighted notice above the button. The rules for Pay are unchanged. |
 | 136 | 2026-12-18 | Audited | Brief against the live site and repository | Minimum met, all six ideas met, submission items present; the soft spots are the PLAN.md timing note, the unrotated Gemini key and the demo. |
+| 137 | 2026-12-18 | Checked | Live site after the Pay notice | The checkout and release tests pass (22 of 22, phone and laptop). No test accounts, products, orders or reviews were left; 4 saved items belong to a real account and were left alone. |
+| 138 | 2026-12-18 | Updated files | logs/ | Session logs regenerated as the last step before submission; your /export file is kept. |

@@ -685,3 +685,55 @@ The required features are all live and tested
 ~~~~
 ok continue
 ~~~~
+
+### 92. 16 Dec, 10:24
+
+~~~~
+is the  product too much for 6 mins demo
+~~~~
+
+### 93. 16 Dec, 10:28
+
+~~~~
+so is the current project upto par from brief, what else we did in brief  ideas and our own.. is what we did beyound minimum in readme.md and also readme.md has all these stuff: Live URL, tech stack, database used, what you added beyond the minimum, and a test list: 8 to 10 things you checked, each marked Pass or Fail, including wrong use (for example "Checkout with an empty cart is blocked: Pass")?
+~~~~
+
+### 94. 16 Dec, 10:31
+
+~~~~
+will this get me 100/100 score
+~~~~
+
+### 95. 18 Dec, 16:55
+
+~~~~
+Give me all the links for my website, my Vercel links, Supabase links, GitHub links,
+~~~~
+
+### 96. 18 Dec, 16:57
+
+~~~~
+give me all the logins for admins and the users.
+~~~~
+
+### 97. 18 Dec, 18:21
+
+~~~~
+is the project as per the brief, brief iddeas and extra.. i.e is the minium in the breif satisfied...  /plan
+~~~~
+
+*My answer to Claude:*
+
+~~~~
+User has approved your plan. You can now start coding. Start with updating your todo list if applicable
+
+Your plan has been saved to: ~\.claude\plans\eager-weaving-stonebraker-of-b44983bc-94e0-4f62-81c1-49b4b495d119.md
+You can refer back to it if needed during implementation.
+
+## Approved Plan:
+# Is DailyBasket up to the brief? Audit, and the last steps before submission
+
+## Context
+You asked whet
+… (4004 more characters left out)
+~~~~
