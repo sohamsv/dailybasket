@@ -226,3 +226,5 @@ Reached:       ▓▓▓▓▓▓▓▓▓▓  Rs 245 · You can check out.     
 - **Home:** "Your usual items" above the categories for shoppers who have ordered.
 - **Header:** a Saved link and a light/dark button.
 - **Order page:** the time beside each status step, and an Invoice button.
+
+**Photo rings:** the two banner circles have a white ring, and the round category photos a green ring (the primary colour). They are fixed colours, so the rings show in light and dark mode.

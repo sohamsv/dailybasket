@@ -9,7 +9,10 @@ import { getCart, getCategories, popularProducts, usualProducts } from "@/lib/ca
 
 // Category photos kept with the app (public/home), credited in docs/image-credits.md.
 const PHOTOS = new Set(["fruits-veg", "dairy", "staples", "snacks", "beverages", "household"]);
-const ROUND = "rounded-full border-4 border-card object-cover shadow-md";
+// The ring is a fixed colour: the card colour turns near-black in dark mode and the ring disappeared.
+const ROUND = "rounded-full border-4 object-cover shadow-md";
+const HERO_RING = "border-white";
+const CATEGORY_RING = "border-primary";
 
 export default function Home() {
   return (
@@ -23,8 +26,8 @@ export default function Home() {
           </Button>
         </div>
         <div className="hidden shrink-0 items-center gap-4 md:flex">
-          <Image src="/home/hero-tomato.jpg" alt="" width={420} height={420} loading="eager" className={`size-52 ${ROUND}`} />
-          <Image src="/home/hero-juice.jpg" alt="" width={420} height={420} loading="eager" className={`size-40 ${ROUND}`} />
+          <Image src="/home/hero-tomato.jpg" alt="" width={420} height={420} loading="eager" className={`size-52 ${ROUND} ${HERO_RING}`} />
+          <Image src="/home/hero-juice.jpg" alt="" width={420} height={420} loading="eager" className={`size-40 ${ROUND} ${HERO_RING}`} />
         </div>
       </section>
       <Suspense>
@@ -64,10 +67,10 @@ async function Categories() {
                 alt=""
                 width={260}
                 height={260}
-                className={`aspect-square size-24 transition-transform group-hover:scale-105 md:size-32 ${ROUND}`}
+                className={`aspect-square size-24 transition-transform group-hover:scale-105 md:size-32 ${ROUND} ${CATEGORY_RING}`}
               />
             ) : (
-              <span className={`size-24 bg-secondary md:size-32 ${ROUND}`} />
+              <span className={`size-24 bg-secondary md:size-32 ${ROUND} ${CATEGORY_RING}`} />
             )}
             {category.name}
           </Link>
