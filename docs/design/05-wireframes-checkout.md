@@ -142,7 +142,7 @@ One page with three numbered sections and a summary.
 
 | State | Shown |
 | --- | --- |
-| Pay not ready | Button disabled, with "Add an address" or "Pick a slot" below it |
+| Pay not ready | Button disabled, with a highlighted notice above it: "Add an address to pay" or "Pick a slot to pay" |
 | Placing the order | Button shows a spinner and "Placing order..." and cannot be pressed again |
 | Slot just filled or started | Banner: "That slot is no longer available. Please pick another." Slots reload |
 | Stock changed | Banner naming the items, with a link to the cart |

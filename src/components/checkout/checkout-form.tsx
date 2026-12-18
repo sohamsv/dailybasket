@@ -57,7 +57,7 @@ export function CheckoutForm({ days, slots, lines, total, addresses }: Props) {
   };
 
   const addressReady = address.line.trim().length >= 3 && address.city.trim().length >= 2 && /^[0-9]{6}$/.test(address.pincode.trim());
-  const reason = !addressReady ? "Add an address" : !slot ? "Pick a slot" : "";
+  const reason = !addressReady ? "Add an address to pay" : !slot ? "Pick a slot to pay" : "";
 
   const field = (name: keyof typeof address, label: string, autoComplete: string) => (
     <div className="flex flex-col gap-1.5">
@@ -236,10 +236,15 @@ export function CheckoutForm({ days, slots, lines, total, addresses }: Props) {
         <p className="text-sm text-muted-foreground">Demo payment: no card details needed.</p>
         <input type="hidden" name="total" value={toPay} />
         <input type="hidden" name="coupon" value={applied?.code ?? ""} />
+        {/* Pay stays greyed out until both are done, so say why where the eye is. */}
+        {reason && (
+          <p role="status" className="rounded-lg bg-warning px-3 py-2 text-sm font-semibold text-warning-foreground">
+            {reason}
+          </p>
+        )}
         <Button type="submit" disabled={pending || !!reason}>
           {pending ? "Placing order..." : `Pay ${money(toPay)}`}
         </Button>
-        {reason && <p className="text-sm text-muted-foreground">{reason}</p>}
       </section>
     </form>
   );

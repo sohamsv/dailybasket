@@ -140,3 +140,5 @@ Entries 1–6 were reconstructed on 2026-12-14 from the session history and file
 | 132 | 2026-12-16 | Ticked | TODO.md, Phase 6 | All ten boxes, after the live run passed. |
 | 133 | 2026-12-16 | Updated files | logs/ | Session logs regenerated to include Phase 6; your /export file is kept. |
 | 134 | 2026-12-16 | Edited file | README.md | Tables, "What it does" and "Important clicks" now include the Phase 6 tables and features, which had been left out. |
+| 135 | 2026-12-18 | Edited file | src/components/checkout/checkout-form.tsx | The reason Pay is greyed out is now a highlighted notice above the button. The rules for Pay are unchanged. |
+| 136 | 2026-12-18 | Audited | Brief against the live site and repository | Minimum met, all six ideas met, submission items present; the soft spots are the PLAN.md timing note, the unrotated Gemini key and the demo. |
